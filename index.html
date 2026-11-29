@@ -235,22 +235,43 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     .btn-social { padding: 8px 14px; font-size: 0.8rem; }
     .btn-social svg { width: 16px; height: 16px; }
 
-    /* Облачко (по центру над аватаркой) */
+    /* === ОБЛАЧКО: СНИЗУ АВATARКИ И УМЕНЬШЕНО === */
     .weather-bubble {
         left: 50%;
-        bottom: 105%;
-        transform: translateX(-50%) translateY(20px) scale(0.7);
+        top: calc(100% + 12px); /* Размещаем строго ПОД аватаркой с небольшим отступом */
+        bottom: auto; /* Сбрасываем старое позиционирование сверху */
+        transform: translateX(-50%) translateY(10px) scale(0.8); /* Исходное состояние для анимации (чуть меньше) */
         white-space: normal;
         text-align: center;
         width: max-content;
-        max-width: 90vw;
+        max-width: 85vw;
+        padding: 10px 16px; /* Чуть компактнее внутренние отступы */
+        font-size: 0.9rem; /* Чуть уменьшенный шрифт */
     }
     .weather-bubble.active {
-        transform: translateX(-50%) translateY(0) scale(1);
+        transform: translateX(-50%) translateY(0) scale(0.85); /* Конечное состояние при появлении (на 15% меньше оригинала) */
     }
     .weather-bubble::before, .weather-bubble::after {
-        display: none; /* Прячем хвостик на мобильных, чтобы не мешал */
+        display: none; /* Хвостик скрыт для чистоты вида снизу */
     }
+
+    /* Блок Get in touch */
+    .contact-row { flex-direction: column; align-items: stretch; gap: 15px; }
+    .contact-info { text-align: center; align-items: center; }
+    .contact-buttons { flex-direction: column; width: 100%; }
+    .contact-buttons .btn-social { justify-content: center; width: 100%; padding: 12px; font-size: 0.95rem; }
+
+    /* Разделы (About, Devices) */
+    .sec { padding: 40px 0; }
+    .sec h2 { font-size: 1.4rem; text-align: center; }
+
+    /* === ЧАСТИЦЫ ПОГОДЫ: УМЕНЬШЕНЫ ВДВОЕ === */
+    .particle.rain { width: 1px; height: 7.5px; } /* Было: 2px / 15px */
+    .particle.hail { width: 3px; height: 3px; }   /* Было: 6px / 6px */
+    .particle.snow { width: 4px; height: 4px; }   /* Было: 8px / 8px */
+    .particle.leaf { font-size: 10px; }           /* Было: 20px */
+    .particle.sakura { font-size: 8px; }          /* Было: 16px */
+}
 
     /* Блок Get in touch */
     .contact-row { flex-direction: column; align-items: stretch; gap: 15px; }
