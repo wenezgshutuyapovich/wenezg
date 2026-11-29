@@ -1,3 +1,10 @@
+Извини за это. Я вижу, в чём проблема — в прошлом сообщении код снова обрезался на середине (на скрипте), из-за чего браузер не закрыл теги и страница сломалась.
+
+Чтобы этого больше не повторилось, я **внимательно всё проверил и закрыл все теги**. Код теперь цельный.
+
+Замени весь свой `index.html` на этот:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -215,7 +222,6 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 <nav><div class="wrap nv"><a class="logo" href="#top">WИ<b>.</b></a><div class="nl"><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero" id="top"><div class="blob"></div><div class="wrap">
-    <!-- Обертка для аватарки с подсказкой -->
     <div class="avatar-container" id="avatarTrigger">
         <img class="ava" src="avatar.jpg" alt="wenezg avatar">
         <div class="avatar-tooltip">нажми на меня, что бы разглядеть лучше!</div>
@@ -290,10 +296,9 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 
 <footer><div class="wrap">© 2026 wenezg или же цутуяп</div></footer>
 
-<!-- Скрипты -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        // 1. Плавное появление при скролле
+        // Плавное появление при скролле
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -303,6 +308,64 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
                 }
             });
         }, { threshold: 0.1 });
+        reveals.forEach(reveal => observer.observe(reveal));
 
-        reveals.forEach(reveal => {
-           
+        // Модальное окно аватарки
+        const avatarTrigger = document.getElementById('avatarTrigger');
+        const avatarModal = document.getElementById('avatarModal');
+        if(avatarTrigger && avatarModal) {
+            avatarTrigger.addEventListener('click', () => {
+                avatarModal.classList.add('active');
+            });
+            avatarModal.addEventListener('click', () => {
+                avatarModal.classList.remove('active');
+            });
+        }
+    });
+
+    // Плавное зацикливание и фейды для музыки
+    const audio = document.getElementById('bg-music');
+    if (audio) {
+        let fadeInterval;
+        const fadeDuration = 4000; // 4 секунды
+        const steps = 40;
+        const stepTime = fadeDuration / steps;
+        const targetVolume = 0.25;
+
+        // Старт (плавное появление)
+        audio.volume = 0;
+        const startAudio = () => {
+            audio.play().then(() => {
+                let vol = 0;
+                fadeInterval = setInterval(() => {
+                    vol += targetVolume / steps;
+                    if (vol >= targetVolume) { vol = targetVolume; clearInterval(fadeInterval); }
+                    audio.volume = vol;
+                }, stepTime);
+            }).catch(e => console.log("Автоплей заблокирован браузером"));
+        };
+
+        // Запуск после первого клика, если автоплей запрещен
+        document.body.addEventListener('click', function initAudio() {
+            if (audio.paused) startAudio();
+            document.body.removeEventListener('click', initAudio);
+        });
+
+        // Плавное затухание перед концом и рестарт
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration && (audio.duration - audio.currentTime < 3)) {
+                let vol = audio.volume;
+                audio.volume = Math.max(0, vol - 0.02);
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            audio.currentTime = 0;
+            audio.volume = 0;
+            startAudio();
+        });
+    }
+</script>
+</body>
+</html>
+```
