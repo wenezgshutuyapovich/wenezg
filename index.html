@@ -88,12 +88,11 @@ header.hero{padding:92px 0 70px;position:relative;overflow:hidden; transition: b
 }
 .avatar-container:hover .avatar-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* Облачко в стиле манги (Отодвинуто от авы) */
+/* Облачко в стиле манги (промежуточное положение) */
 .weather-bubble {
     position: absolute;
-    bottom: 80%; 
-    left: 100%; /* Сдвинули вправо */
-    margin-left: 20px; /* Отступ */
+    bottom: 85%; 
+    left: 80%; 
     background: var(--card-bg);
     border: 2px solid var(--border);
     padding: 14px 20px;
@@ -105,28 +104,40 @@ header.hero{padding:92px 0 70px;position:relative;overflow:hidden; transition: b
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transform: scale(0.6) translateX(-20px);
+    transform: scale(0.7);
     transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     z-index: 10;
 }
 .weather-bubble.active {
     opacity: 1;
-    transform: scale(1) translateX(0);
+    transform: scale(1);
 }
-/* Манга-хвостик (слева) */
+/* Манга-хвостик */
 .weather-bubble::before {
-    content: ''; position: absolute; bottom: 15px; left: -12px;
-    border-width: 10px 12px 10px 0;
+    content: ''; position: absolute; bottom: -10px; left: 25px;
+    border-width: 12px 12px 0 0;
     border-style: solid;
-    border-color: transparent var(--bubble-color, var(--border)) transparent transparent;
+    border-color: var(--bubble-color, var(--border)) transparent transparent transparent;
+    transform: rotate(15deg);
 }
 .weather-bubble::after {
-    content: ''; position: absolute; bottom: 15px; left: -8px;
-    border-width: 10px 10px 10px 0;
+    content: ''; position: absolute; bottom: -7px; left: 26px;
+    border-width: 10px 10px 0 0;
     border-style: solid;
-    border-color: transparent var(--card-bg) transparent transparent;
+    border-color: var(--card-bg) transparent transparent transparent;
+    transform: rotate(15deg);
 }
 .weather-bubble span.icon { margin-right: 8px; font-size: 1.2rem; }
+
+/* Плавная смена текста внутри облачка */
+.bubble-content {
+    transition: opacity 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+.bubble-content.fade-out {
+    opacity: 0;
+}
 
 /* Модалка */
 .modal-overlay {
@@ -145,7 +156,7 @@ header.hero{padding:92px 0 70px;position:relative;overflow:hidden; transition: b
 
 /* Текст */
 .kick{color:var(--accent);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px; transition: color 0.6s;}
-h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
+h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 .role{font-size:1.18rem;color:var(--text-muted);margin:2px 0 10px; transition: color 0.6s;}
 .tag{max-width:560px;color:var(--text-muted); transition: color 0.6s;}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
@@ -199,9 +210,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     .nl a {display: none;}
     header.hero{padding:60px 0 44px} 
     .contact-row { flex-direction: column; align-items: flex-start; }
-    .weather-bubble { 
-        left: 50%; transform: translateX(-50%) translateY(20px); bottom: 105%; 
-    }
+    .weather-bubble { left: 50%; transform: translateX(-50%) translateY(20px); bottom: 105%; }
     .weather-bubble.active { transform: translateX(-50%) translateY(0); }
     .weather-bubble::before, .weather-bubble::after { display: none; }
 }
@@ -216,8 +225,11 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 }
 .particle {
     position: absolute; top: -10vh; pointer-events: none;
-    animation-fill-mode: both;
-    transition: opacity 0.5s ease; /* Плавное исчезновение */
+}
+/* Класс для плавного затухания старых частиц */
+.particle.fading-out {
+    opacity: 0 !important;
+    transition: opacity 0.6s ease;
 }
 
 /* Дождь */
@@ -313,7 +325,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
 <nav>
     <div class="wrap nv">
-        <!-- Добавлен якорь и плавный скролл -->
         <a class="logo" href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">W<b>.</b></a>
         <div class="nl">
             <a href="#about">About</a>
@@ -346,7 +357,9 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
             <img class="ava" src="avatar.jpg" alt="wenezg avatar">
             <div class="avatar-tooltip">нажми на меня, чтобы разглядеть лучше!</div>
             <div class="weather-bubble" id="weatherBubble">
-                <span class="icon" id="weatherIcon">🌧️</span><span id="weatherText">Дождливо... Мокро.</span>
+                <span class="bubble-content" id="bubbleContent">
+                    <span class="icon" id="weatherIcon">🌧️</span><span id="weatherText">Дождливо... Мокро.</span>
+                </span>
             </div>
         </div>
         
@@ -546,11 +559,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         else { iconMoon.style.display = 'block'; iconSun.style.display = 'none'; }
     });
 
-    // 4. Погода (с плавным переключением)
+    // 4. Погода (Правильное плавное переключение)
     const weatherToggle = document.getElementById('weatherToggle');
     const weatherClear = document.getElementById('weatherClear');
     const weatherContainer = document.getElementById('weatherContainer');
     const weatherBubble = document.getElementById('weatherBubble');
+    const bubbleContent = document.getElementById('bubbleContent');
     const weatherIcon = document.getElementById('weatherIcon');
     const weatherText = document.getElementById('weatherText');
     
@@ -570,15 +584,25 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         if (!weatherData[type]) return;
         const data = weatherData[type];
         
-        weatherIcon.textContent = data.icon;
-        weatherText.textContent = data.text;
-        
+        // Если облачко уже открыто, плавно меняем текст
+        if (weatherBubble.classList.contains('active')) {
+            bubbleContent.classList.add('fade-out');
+            setTimeout(() => {
+                weatherIcon.textContent = data.icon;
+                weatherText.textContent = data.text;
+                bubbleContent.classList.remove('fade-out');
+            }, 300);
+        } else {
+            // Если облачко закрыто, просто заполняем и показываем
+            weatherIcon.textContent = data.icon;
+            weatherText.textContent = data.text;
+            weatherBubble.classList.add('active');
+        }
+
         weatherBubble.style.setProperty('--bubble-color', data.color);
         weatherBubble.style.borderColor = data.color;
         weatherBubble.style.color = data.color; 
 
-        weatherBubble.classList.add('active');
-        
         clearTimeout(bubbleTimeout);
         bubbleTimeout = setTimeout(() => {
             weatherBubble.classList.remove('active');
@@ -587,15 +611,16 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
     function generateWeather(type) {
         const oldParticles = weatherContainer.querySelectorAll('.particle');
+        
         if (oldParticles.length > 0) {
-            // Запускаем плавное исчезновение старых частиц
-            oldParticles.forEach(p => p.style.opacity = '0');
+            // Добавляем класс затухания СТАРЫМ частицам
+            oldParticles.forEach(p => p.classList.add('fading-out'));
             
-            // Ждем 500мс (пока идет transition в CSS) и создаем новые
+            // Ждем 600мс (длительность transition в CSS) и заменяем на новые
             setTimeout(() => { 
                 weatherContainer.innerHTML = ''; 
                 createParticles(type); 
-            }, 500); 
+            }, 600); 
         } else {
             createParticles(type);
         }
@@ -635,7 +660,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                 particle.textContent = '🌸';
             }
             
-            // Плавное появление
+            // Плавное появление через CSS opacity
             particle.style.opacity = '0';
             setTimeout(() => { particle.style.opacity = '1'; }, 50);
 
@@ -653,15 +678,15 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     weatherClear.addEventListener('click', () => {
         currentWeatherIndex = -1;
         const oldParticles = weatherContainer.querySelectorAll('.particle');
-        oldParticles.forEach(p => p.style.opacity = '0');
-        setTimeout(() => { weatherContainer.innerHTML = ''; }, 500);
+        oldParticles.forEach(p => p.classList.add('fading-out'));
+        setTimeout(() => { weatherContainer.innerHTML = ''; }, 600);
         weatherBubble.classList.remove('active');
     });
 
     // Рандом при загрузке
     currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
-    // Запускаем с небольшой задержкой, чтобы страница успела прогрузиться
-    setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 200);
+    // Небольшая задержка, чтобы DOM прогрузился
+    setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 100);
 </script>
 </body>
 </html>
