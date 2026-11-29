@@ -83,6 +83,105 @@
     background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.12), transparent 70%);
     border: 1px dashed var(--border);
 }
+    /* Интерактивные строки характеристик */
+.specs-list li[data-spec] {
+    cursor: help;
+    padding: 7px 10px;
+    margin: 0 -10px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+.specs-list li[data-spec]:hover,
+.specs-list li[data-spec].is-active {
+    background-color: rgba(255, 128, 128, 0.12);
+    transform: translateX(4px);
+}
+.specs-list li[data-spec]:hover .spec-name,
+.specs-list li[data-spec].is-active .spec-name {
+    color: var(--accent);
+}
+
+/* Всплывающее окно с подробными характеристиками */
+.spec-drawer {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    width: min(440px, calc(100vw - 48px));
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 128, 128, 0.15);
+    z-index: 950;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(28px) scale(0.97);
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.3s;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+.spec-drawer.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+}
+.spec-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+.spec-drawer-title {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--accent);
+}
+.spec-drawer-close {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+.spec-drawer-body p {
+    margin: 0 0 10px;
+    color: var(--text);
+}
+.spec-drawer-body h4 {
+    margin: 12px 0 6px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.spec-drawer-body ul {
+    margin: 0 0 8px;
+    padding-left: 18px;
+    color: var(--text-muted);
+}
+.spec-drawer-body li {
+    margin-bottom: 5px;
+}
+.spec-drawer-body strong {
+    color: var(--text);
+}
+
+/* Тонкий скроллбар внутри окна */
+.spec-drawer::-webkit-scrollbar { width: 5px; }
+.spec-drawer::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
 .png-slot {
     position: relative;
     display: flex;
@@ -355,6 +454,22 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         display: none;
     }
 
+    .spec-drawer {
+        top: auto;
+        bottom: 14px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+        max-height: 62vh;
+        transform: translateY(24px) scale(0.98);
+    }
+    .spec-drawer.visible {
+        transform: translateY(0) scale(1);
+    }
+    .spec-drawer-close {
+        display: block;
+    }
+
     /* Полностью убираем подсказку и манга-облачко у аватарки */
     .avatar-tooltip,
     .weather-bubble {
@@ -550,12 +665,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                     <div class="device-sub">Arch Linux / Windows 10</div>
                 </div>
             </div>
-            <ul class="specs-list">
-                <li>
+                       <ul class="specs-list">
+                <li data-spec="cpu">
                     <span class="spec-name">CPU:</span>
                     <span class="spec-val">Intel Core i3-6100 (3.7 GHz)</span>
                 </li>
-                <li>
+                <li data-spec="gpu">
                     <span class="spec-name">GPU:</span>
                     <span class="spec-val">NVIDIA GTX 1050 2 ГБ <span class="spec-badge">Extreme OC</span></span>
                 </li>
@@ -563,19 +678,20 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                     <span class="spec-name">RAM:</span>
                     <span class="spec-val">8 ГБ DDR4 (Single Channel, 2133 МГц)</span>
                 </li>
-                <li>
+                <li data-spec="psu">
                     <span class="spec-name">PSU:</span>
                     <span class="spec-val">PF DEEPCOOL 550W</span>
                 </li>
-                <li>
+                <li data-spec="case">
                     <span class="spec-name">Case:</span>
                     <span class="spec-val">Defender Nova Cube</span>
                 </li>
-                <li>
+                <li data-spec="monitor">
                     <span class="spec-name">Monitor:</span>
                     <span class="spec-val">Tiansu 27" (2560×1440, IPS, HDR, 180 Hz)</span>
                 </li>
             </ul>
+
         </div>
 
         <div class="device-visuals">
@@ -615,6 +731,14 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         </div>
     </div>
 </div></section>
+
+    <div class="spec-drawer" id="specDrawer">
+    <div class="spec-drawer-header">
+        <span class="spec-drawer-title" id="specDrawerTitle">Характеристики</span>
+        <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
+    </div>
+    <div class="spec-drawer-body" id="specDrawerBody"></div>
+</div>
 
 <footer><div class="wrap">© November 2026, wenezg. Никакие права не защищены лол :D</div></footer>
 
@@ -919,6 +1043,143 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
         setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 100);
     }
+        // Всплывающее окно характеристик ПК
+        const specsData = {
+            cpu: {
+                title: 'Intel Core i3-6100 (3.7 GHz)',
+                html: `
+                    <p>Популярный бюджетный процессор 6-го поколения (Skylake) конца 2015 года, ставший бестселлером для офисных и недорогих домашних ПК. На сегодняшний день морально устарел и подходит только для базовых повседневных задач.</p>
+                    <h4>Основные характеристики</h4>
+                    <ul>
+                        <li><strong>Архитектура и техпроцесс:</strong> ядро Skylake-S, 14 нм.</li>
+                        <li><strong>Ядра и потоки:</strong> 2 физических ядра и 4 потока (Hyper-Threading).</li>
+                        <li><strong>Тактовая частота:</strong> фиксированная 3,7 ГГц (Turbo Boost отсутствует, множитель заблокирован).</li>
+                        <li><strong>Кэш-память:</strong> 3 МБ кэша третьего уровня (L3).</li>
+                        <li><strong>Сокет и память:</strong> LGA 1151 (чипсеты 100/200 серий), DDR4 до 2133 МГц и DDR3L до 1600 МГц.</li>
+                        <li><strong>Встроенная графика:</strong> Intel HD Graphics 530.</li>
+                        <li><strong>Тепловыделение (TDP):</strong> 51 Вт, очень холодный и не требует дорогого кулера.</li>
+                    </ul>
+                `
+            },
+            gpu: {
+                title: 'NVIDIA GeForce GTX 1050 (2 ГБ)',
+                html: `
+                    <p>Ультрабюджетная игровая видеокарта 2016 года на архитектуре Pascal. Сегодня годится для вывода изображения, старых хитов и нетребовательных онлайн-проектов, но в этом ПК она находится в мощном разгоне.</p>
+                    <h4>Основные характеристики</h4>
+                    <ul>
+                        <li><strong>Архитектура и чип:</strong> Pascal (GP107), техпроцесс 14 нм.</li>
+                        <li><strong>Вычислительные блоки:</strong> 640 ядер CUDA, 40 TMU, 32 ROP.</li>
+                        <li><strong>Тактовые частоты:</strong> базовая — 1354 МГц, Boost — 1455 МГц (на практике бустится до 1650–1750 МГц при хорошем охлаждении).</li>
+                        <li><strong>Видеопамять:</strong> 2 ГБ GDDR5, шина 128 бит, частота 7000 МГц, пропускная способность 112 ГБ/с.</li>
+                        <li><strong>Энергопотребление (TDP):</strong> 75 Вт (большинство версий обходятся без доп. питания).</li>
+                        <li><strong>Технологии:</strong> DirectX 12 (12_1), аппаратное декодирование VP9 и H.265 (HEVC). RTX и DLSS нет.</li>
+                    </ul>
+                `
+            },
+            psu: {
+                title: 'DeepCool PF550 (550 Вт)',
+                html: `
+                    <p>Блок питания начального уровня. Честно выдает заявленную мощность и тихо работает при небольшой нагрузке, но имеет простую бюджетную схемотехнику.</p>
+                    <h4>Основные характеристики</h4>
+                    <ul>
+                        <li><strong>Мощность:</strong> общая — 550 Вт, по линии +12 В — 528 Вт (44 А).</li>
+                        <li><strong>Сертификат и КПД:</strong> 80 PLUS Standard (White) для сетей 230 В — КПД не ниже 85% при 50% нагрузке.</li>
+                        <li><strong>Схемотехника:</strong> прямоходовой преобразователь с групповой стабилизацией и Active PFC.</li>
+                        <li><strong>Охлаждение:</strong> тихий 120-мм вентилятор на гидродинамическом подшипнике (Hypro Bearing).</li>
+                        <li><strong>Защиты:</strong> OPP, OVP, UVP и SCP (защиты от перегрева OTP нет).</li>
+                        <li><strong>Кабели:</strong> несъемные плоские черные (20+4 pin, 4+4 pin CPU, два 6+2 pin PCI-E, 6 SATA, 2 Molex).</li>
+                        <li><strong>В связке i3-6100 + GTX 1050:</strong> огромный запас — пик системы ~150–180 Вт, БП работает вполсилы и почти бесшумно.</li>
+                    </ul>
+                `
+            },
+            case: {
+                title: 'Defender NovaCube',
+                html: `
+                    <p>Компактный бюджетный корпус-«аквариум» (Mini-Tower) кубической формы с панорамным дизайном и двумя стеклянными стенками.</p>
+                    <h4>Основные характеристики</h4>
+                    <ul>
+                        <li><strong>Форм-фактор и габариты:</strong> Mini-Tower (куб), 339 × 276 × 330 мм, вес ~3,8 кг (Micro-ATX / Mini-ITX).</li>
+                        <li><strong>Материалы:</strong> сталь, передняя и левая панели из закаленного стекла 3 мм без рамок, правая — с перфорацией.</li>
+                        <li><strong>Вместимость:</strong> видеокарта до 330 мм, кулер до 160 мм, 4 слота расширения.</li>
+                        <li><strong>Охлаждение:</strong> до 7 вентиляторов 120 мм, поддержка радиаторов СЖО 240/280 мм.</li>
+                        <li><strong>Передняя панель:</strong> 1× USB 3.0, 2× USB 2.0 и аудиоразъемы.</li>
+                    </ul>
+                    <h4>На что способен в реальности</h4>
+                    <ul>
+                        <li><strong>Продуваемость:</strong> забор воздуха снизу и сбоку, выдув вверх и назад — для негорячего железа хватит пары вертушек на минимальных оборотах.</li>
+                        <li><strong>Двухкамерная компоновка:</strong> БП и диски скрыты за поддоном платы для чистого вида за стеклом.</li>
+                    </ul>
+                `
+            },
+            monitor: {
+                title: 'Tiansu 27" (2560×1440, IPS, 180 Гц)',
+                html: `
+                    <p>Ультрабюджетный игровой 2K-монитор с высокой герцовкой и отличной матрицей за свою цену.</p>
+                    <h4>Основные характеристики</h4>
+                    <ul>
+                        <li><strong>Экран:</strong> 27", 2560×1440 (QHD / 2K), 16:9, ~109 PPI, матовое покрытие.</li>
+                        <li><strong>Матрица и частота:</strong> Fast IPS (BOE / AUO), 180 Гц, отклик 1 мс (MPRT), углы 178°/178°.</li>
+                        <li><strong>Яркость и цвета:</strong> ~300–350 кд/м², контрастность 1000:1, ~100% sRGB, поддержка HDR (DisplayHDR 400).</li>
+                        <li><strong>Порты и синхронизация:</strong> FreeSync / G-Sync Compatible, 2× HDMI, 1–2× DisplayPort, выход 3,5 мм.</li>
+                        <li><strong>Эргономика:</strong> наклон на комплектной ножке, крепление VESA под кронштейн.</li>
+                    </ul>
+                    <h4>На что способен в реальности</h4>
+                    <ul>
+                        <li><strong>Плавность:</strong> 2K + 180 Гц дают четкую и плавную картинку (холодноватую калибровку легко поправить в меню).</li>
+                        <li><strong>С GTX 1050 (2 ГБ):</strong> на рабочем столе и в легких играх раскроется полностью при подключении через <strong>DisplayPort</strong> (по HDMI 1.4 герцовка будет ниже). В тяжелых играх рендер лучше снижать до Full HD.</li>
+                        <li><strong>Реальный HDR:</strong> номинальный (без локального затемнения), в Windows и играх лучше оставлять SDR.</li>
+                    </ul>
+                `
+            }
+        };
+
+        const specItems = document.querySelectorAll('.specs-list li[data-spec]');
+        const specDrawer = document.getElementById('specDrawer');
+        const specDrawerTitle = document.getElementById('specDrawerTitle');
+        const specDrawerBody = document.getElementById('specDrawerBody');
+        const specDrawerClose = document.getElementById('specDrawerClose');
+        let hideSpecTimeout;
+
+        function openSpecDrawer(item) {
+            const key = item.getAttribute('data-spec');
+            const data = specsData[key];
+            if (!data || !specDrawer) return;
+
+            clearTimeout(hideSpecTimeout);
+            specItems.forEach(el => el.classList.remove('is-active'));
+            item.classList.add('is-active');
+
+            specDrawerTitle.textContent = data.title;
+            specDrawerBody.innerHTML = data.html;
+            specDrawerBody.scrollTop = 0;
+            specDrawer.classList.add('visible');
+        }
+
+        function scheduleHideSpecDrawer() {
+            clearTimeout(hideSpecTimeout);
+            hideSpecTimeout = setTimeout(() => {
+                if (specDrawer) specDrawer.classList.remove('visible');
+                specItems.forEach(el => el.classList.remove('is-active'));
+            }, 220);
+        }
+
+        if (specDrawer && specItems.length) {
+            specItems.forEach(item => {
+                item.addEventListener('mouseenter', () => openSpecDrawer(item));
+                item.addEventListener('mouseleave', scheduleHideSpecDrawer);
+                item.addEventListener('click', () => openSpecDrawer(item));
+            });
+
+            specDrawer.addEventListener('mouseenter', () => clearTimeout(hideSpecTimeout));
+            specDrawer.addEventListener('mouseleave', scheduleHideSpecDrawer);
+
+            if (specDrawerClose) {
+                specDrawerClose.addEventListener('click', () => {
+                    specDrawer.classList.remove('visible');
+                    specItems.forEach(el => el.classList.remove('is-active'));
+                });
+            }
+        }
 
 </script>
 </body>
