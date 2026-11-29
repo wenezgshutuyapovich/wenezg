@@ -12,7 +12,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"SF Mono", ui-monospace, Consolas, monospace;background:#0b0b14;color:#ecedf3;line-height:1.7;font-size:16.5px}
+body{margin:0;font-family:"SF Mono", ui-monospace, Consolas, monospace;background:#0b0b14;color:#ecedf3;line-height:1.7;font-size:16.5px; overflow-x: hidden;}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:"SF Mono", ui-monospace, Consolas, "Courier New", monospace;line-height:1.15;margin:0 0 .5em}
 a{color:#ff8080;text-decoration:none} a:hover{text-decoration:underline}
@@ -25,36 +25,50 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,10,18,.78);backdrop-filt
 header.hero{padding:92px 0 70px;position:relative;overflow:hidden}
 .blob{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.32;background:#ff8080;top:-180px;right:-120px;pointer-events:none}
 .hero .wrap{display:flex;gap:38px;align-items:center;flex-wrap:wrap;position:relative}
-.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid #ff8080;flex:none}
+.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid #ff8080;flex:none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+.ava:hover{ transform: scale(1.08) rotate(3deg); }
 .kick{color:#ff8080;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px}
 h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
 .role{font-size:1.18rem;color:#9a9cb0;margin:2px 0 10px}
 .tag{max-width:560px;color:#9a9cb0}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;border:1.5px solid #ff8080;transition: all 0.2s ease; display:inline-flex; align-items:center; gap:8px;}
+.btn{display:inline-flex;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;border:1.5px solid #ff8080;align-items:center;gap:8px; transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);}
 .btn svg{width:18px;height:18px;fill:currentColor;flex:none;}
 .btn.fill{background:#ff8080;color:#0c0c12} .btn.fill:hover{opacity:.9;text-decoration:none}
 .btn.ghost{color:#ff8080} .btn.ghost:hover{background:rgba(255,255,255,.06);text-decoration:none}
 
-/* Стили для цветных кнопок соцсетей */
+/* Кнопки соцсетей с эффектом "кремовой клавиатуры" */
 .btn-social {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: 999px;
+    border-radius: 12px;
     font-weight: 700;
     font-size: 0.9rem;
     color: #fff;
-    transition: opacity 0.2s, transform 0.2s;
     border: none;
+    /* Эффект мягкой пружины при наведении */
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    animation: breathe 4s infinite ease-in-out alternate;
 }
 .btn-social:hover {
-    opacity: 0.9;
     text-decoration: none;
-    transform: translateY(-2px);
+    transform: translateY(2px) scale(0.98); /* Продавливание */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3); /* Тень исчезает */
+}
+.btn-social:active {
+    transform: translateY(4px) scale(0.95); /* Глубокое нажатие */
+    box-shadow: 0 0px 0px rgba(0,0,0,0);
 }
 .btn-social svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Анимация легкого "дыхания" */
+@keyframes breathe {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-3px); }
+}
 
 /* Цвета соцсетей */
 .bg-github { background-color: #333; }
@@ -66,6 +80,7 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
 .bg-twitch { background-color: #9146FF; }
 .bg-roblox { background-color: #E2231A; }
 .bg-vk { background-color: #0077FF; }
+.bg-telegram { background-color: #0088cc; }
 
 .sec{padding:58px 0;border-top:1px solid rgba(255,255,255,.09)}
 .sec h2{font-size:1.7rem;margin-bottom:26px}
@@ -75,6 +90,17 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
 .cmeta div{margin-bottom:6px;color:#9a9cb0} .cmeta b{color:#ecedf3}
 footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9cb0;font-size:.85rem;text-align:center}
 @media(max-width:700px){ .hero .wrap{gap:22px} .nl{display:none} header.hero{padding:60px 0 44px} }
+
+/* Анимация появления при скролле */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
 </style>
 <script type="application/ld+json">
 {
@@ -100,6 +126,12 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 </script>
 </head>
 <body>
+
+<!-- Эмбиент музыка. Закиньте файл ambient.mp3 в репозиторий -->
+<audio id="bg-music" loop autoplay>
+    <source src="ambient.mp3" type="audio/mpeg">
+</audio>
+
 <nav><div class="wrap nv"><a class="logo" href="#top">WИ<b>.</b></a><div class="nl"><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero" id="top"><div class="blob"></div><div class="wrap">
@@ -110,7 +142,6 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
         <div class="role">Интернет-Энтузиаст в Поисках Себя</div>
         <div class="role">Any Pronouns</div>
         
-        <!-- Блок с цветными кнопками -->
         <div class="cta">
             <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank">
                 <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -148,19 +179,22 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
     </div>
 </div></header>
 
-<section class="sec" id="about"><div class="wrap">
+<section class="sec reveal" id="about"><div class="wrap">
     <h2><span class="pfx">#</span> About me</h2>
     <p class="tag">Привет! Меня зовут wenezg (венезг/вэнэзг. Ударение на любую удобную вам к произношению букву.) а цутуяпка - это моя фурсона. Она Кицунэ девятихвостая лиса.<br><br>Её имя происходит от моего псевдонима и на латинице пишется как Shutuyap. Я - энтузиаст, изучающий различные сферы и направления. До сих пор нахожусь в поиске себя, буду рад любым знакомствам и опыту!</p>
 </div></section>
 
-<section class="sec contact" id="contact"><div class="wrap">
+<section class="sec contact reveal" id="contact"><div class="wrap">
     <h2><span class="pfx">#</span> Get in touch</h2>
     <div class="card">
         <div class="cmeta">
             <div>📍 Russian Federation, Far East</div>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a class="btn ghost" href="https://t.me/wenezg" target="_blank">Написать в Telegram</a>
+            <a class="btn-social bg-telegram" href="https://t.me/wenezg" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Telegram
+            </a>
             <a class="btn-social bg-vk" href="https://vk.ru/wenezg" target="_blank">
                 <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.82.605.424 1.065.331 1.065.331l2.14-.03s1.12-.07.588-.95c-.043-.072-.308-.656-1.593-1.86-1.344-1.258-1.164-1.054.455-3.232.986-1.324 1.38-2.132 1.257-2.476-.117-.327-.847-.24-.847-.24l-2.41.015s-.178-.025-.31.055c-.13.078-.213.26-.213.26s-.383 1.018-.892 1.885c-1.074 1.82-1.503 1.916-1.678 1.803-.404-.262-.303-1.05-.303-1.61 0-1.752.263-2.482-.515-2.672-.26-.063-.45-.104-1.11-.11-.85-.01-1.56.003-1.964.2-.27.13-.476.424-.35.44.155.02.506.096.694.347.24.323.233 1.05.233 1.05s.138 2.064-.324 2.32c-.317.176-.754-.182-1.69-1.83-.48-.83-.842-1.748-.842-1.748s-.07-.17-.195-.26c-.15-.11-.363-.144-.363-.144l-2.29.014s-.344.01-.47.16c-.112.133-.008.41-.008.41s1.792 4.192 3.82 6.303c1.86 1.934 3.97 1.807 3.97 1.807z"/></svg>
                 ВКонтакте
@@ -170,5 +204,24 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 </div></section>
 
 <footer><div class="wrap">© 2026 wenezg или же цутуяп</div></footer>
+
+<!-- Микро-скрипт для плавного появления при скролле -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => {
+            observer.observe(reveal);
+        });
+    });
+</script>
 </body>
 </html>
