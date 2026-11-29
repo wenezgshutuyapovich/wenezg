@@ -11,16 +11,17 @@
 <link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%22120%22%20fill%3D%22%23ff8080%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22152%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EW%D0%98%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
 
-    /* Карточки девайсов */
-.devices-grid {
+/* Витрина девайсов */
+.devices-showcase {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: center;
 }
 .device-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     transition: transform 0.3s ease, border-color 0.3s ease, background 0.6s;
 }
 .device-card:hover {
@@ -30,53 +31,99 @@
 .device-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 12px;
+    padding-bottom: 14px;
 }
-.device-icon {
-    font-size: 1.6rem;
-}
-.device-title {
-    margin: 0;
-    font-size: 1.2rem;
-    color: var(--text);
-}
-.device-sub {
-    font-size: 0.85rem;
-    color: var(--accent);
-    font-weight: bold;
-}
+.device-icon { font-size: 1.7rem; }
+.device-title { margin: 0; font-size: 1.25rem; color: var(--text); }
+.device-sub { font-size: 0.85rem; color: var(--accent); font-weight: bold; }
+
 .specs-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     font-size: 0.92rem;
 }
 .specs-list li {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    align-items: baseline;
+    gap: 14px;
     border-bottom: 1px dashed var(--border);
-    padding-bottom: 6px;
+    padding-bottom: 7px;
 }
-.specs-list li:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-.spec-name {
-    color: var(--text-muted);
-    flex-shrink: 0;
-}
-.spec-val {
-    color: var(--text);
-    text-align: right;
-    font-weight: 600;
+.specs-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.spec-name { color: var(--text-muted); flex-shrink: 0; }
+.spec-val { color: var(--text); text-align: right; font-weight: 600; }
+.spec-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 128, 128, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(255, 128, 128, 0.35);
+    margin-left: 6px;
+    vertical-align: middle;
 }
 
+/* Дизайнерская зона для двух PNG без фона */
+.device-visuals {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 24px 16px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.12), transparent 70%);
+    border: 1px dashed var(--border);
+}
+.png-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.png-slot:nth-child(2) {
+    transform: translateY(14px); /* Лёгкая асимметрия для динамики */
+}
+.png-slot:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+.png-slot img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    /* Свечение строго по контуру вырезанного PNG */
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(255, 128, 128, 0.25));
+    transition: filter 0.35s ease;
+    animation: floatPng 5s ease-in-out infinite alternate;
+}
+.png-slot:nth-child(2) img {
+    animation-delay: -2.5s;
+}
+.png-slot:hover img {
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 20px var(--accent));
+}
+.png-caption {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+}
+@keyframes floatPng {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-7px); }
+}
 :root {
     --bg: #0b0b14;
     --text: #ecedf3;
@@ -285,6 +332,23 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 /* ========================================= */
 @media (max-width: 768px) {
 
+        /* Адаптация карточки ПК и PNG-витрины */
+    .devices-showcase {
+        grid-template-columns: 1fr;
+    }
+    .specs-list li {
+        flex-direction: column;
+        gap: 2px;
+    }
+    .spec-val {
+        text-align: left;
+    }
+    .png-slot {
+        min-height: 150px;
+    }
+    .png-slot:nth-child(2) {
+        transform: none;
+    }
         /* Убираем левый нижний шар */
     .blob-left {
         display: none;
@@ -474,9 +538,9 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     <p class="tag">Привет! Меня зовут wenezg (венезг/вэнэзг. Ударение на любую удобную вам к произношению букву.) а цутуяпка - это моя фурсона. Она Кицунэ девятихвостая лиса.<br><br>Её имя происходит от моего псевдонима и на латинице пишется как Shutuyap. Я - энтузиаст, изучающий различные сферы и направления. До сих пор нахожусь в поиске себя, буду рад любым знакомствам и опыту!</p>
 </div></section>
 
-</div><section class="sec reveal" id="devices"><div class="wrap">
+<section class="sec reveal" id="devices"><div class="wrap">
     <h2><span class="pfx">#</span> My devices</h2>
-    <div class="devices-grid">
+    <div class="devices-showcase">
         <div class="card device-card">
             <div class="device-header">
                 <span class="device-icon">🖥️</span>
@@ -486,16 +550,46 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                 </div>
             </div>
             <ul class="specs-list">
-                <li><span class="spec-name">CPU:</span><span class="spec-val">Intel Core i3-6100</span></li>
-                <li><span class="spec-name">GPU:</span><span class="spec-val">NVIDIA GeForce GTX 1050</span></li>
-                <li><span class="spec-name">RAM:</span><span class="spec-val">1 планка DDR4 (в планах апгрейд)</span></li>
-                <li><span class="spec-name">PSU:</span><span class="spec-val">DEEPCOOL 550W</span></li>
-                <li><span class="spec-name">Case:</span><span class="spec-val">Defender Nova Cube</span></li>
-                <li><span class="spec-name">Monitor:</span><span class="spec-val">Tiansu (58-TS8MX73-L92)</span></li>
+                <li>
+                    <span class="spec-name">CPU:</span>
+                    <span class="spec-val">Intel Core i3-6100 (3.7 ГГц)</span>
+                </li>
+                <li>
+                    <span class="spec-name">GPU:</span>
+                    <span class="spec-val">NVIDIA GTX 1050 2 ГБ <span class="spec-badge">Extreme OC</span></span>
+                </li>
+                <li>
+                    <span class="spec-name">RAM:</span>
+                    <span class="spec-val">8 ГБ DDR4 (Одноканал, 2133 МГц)</span>
+                </li>
+                <li>
+                    <span class="spec-name">PSU:</span>
+                    <span class="spec-val">DEEPCOOL 550W</span>
+                </li>
+                <li>
+                    <span class="spec-name">Case:</span>
+                    <span class="spec-val">Defender Nova Cube</span>
+                </li>
+                <li>
+                    <span class="spec-name">Monitor:</span>
+                    <span class="spec-val">Tiansu 27" (2560×1440, IPS, 165 Гц)</span>
+                </li>
             </ul>
+        </div>
+
+        <div class="device-visuals">
+            <div class="png-slot">
+                <img src="device1.png" alt="Мой ПК">
+                <span class="png-caption">System Unit</span>
+            </div>
+            <div class="png-slot">
+                <img src="device2.png" alt="Мой монитор">
+                <span class="png-caption">Display / Setup</span>
+            </div>
         </div>
     </div>
 </div></section>
+
 
 <section class="sec contact reveal" id="contact"><div class="wrap">
     <h2><span class="pfx">#</span> Get in touch</h2>
