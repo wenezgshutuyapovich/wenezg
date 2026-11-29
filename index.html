@@ -732,6 +732,16 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 <footer><div class="wrap">© November 2026, wenezg. Никакие права не защищены лол :D</div></footer>
 
 <script>
+                // Закрытие модального окна по клику на фон
+            avatarModal.addEventListener('click', (e) => {
+                if (e.target === avatarModal) {
+                    avatarModal.classList.remove('active');
+                    setTimeout(() => {
+                        modalImg.src = '';
+                    }, 300); // Очищаем картинку после завершения анимации закрытия
+                }
+            });
+
     // 1. Появление и модалка
     document.addEventListener("DOMContentLoaded", function() {
         const reveals = document.querySelectorAll('.reveal');
