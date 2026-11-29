@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -217,6 +217,18 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 /* === МОБИЛЬНАЯ АДАПТАЦИЯ (MEDIA QUERIES) === */
 /* ========================================= */
 @media (max-width: 768px) {
+
+        /* Убираем левый нижний шар */
+    .blob-left {
+        display: none;
+    }
+
+    /* Полностью убираем подсказку и манга-облачко у аватарки */
+    .avatar-tooltip,
+    .weather-bubble {
+        display: none !important;
+    }
+
     /* Навигация */
     .nv { height: auto; padding: 15px 0; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .nl { margin-left: 0; flex-wrap: wrap; justify-content: center; width: 100%; }
@@ -235,19 +247,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     .btn-social { padding: 8px 14px; font-size: 0.8rem; }
     .btn-social svg { width: 16px; height: 16px; }
 
-    /* === ОБЛАЧКО: СНИЗУ АВATARКИ И УМЕНЬШЕНО === */
-    .weather-bubble {
-        left: 50%;
-        top: calc(100% + 12px); /* Размещаем строго ПОД аватаркой с небольшим отступом */
-        bottom: auto; /* Сбрасываем старое позиционирование сверху */
-        transform: translateX(-50%) translateY(10px) scale(0.8); /* Исходное состояние для анимации (чуть меньше) */
-        white-space: normal;
-        text-align: center;
-        width: max-content;
-        max-width: 85vw;
-        padding: 10px 16px; /* Чуть компактнее внутренние отступы */
-        font-size: 0.9rem; /* Чуть уменьшенный шрифт */
-    }
     .weather-bubble.active {
         transform: translateX(-50%) translateY(0) scale(0.85); /* Конечное состояние при появлении (на 15% меньше оригинала) */
     }
@@ -639,13 +638,15 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
     function createParticles(type) {
         if (!type) return;
+                const isMobile = window.innerWidth <= 768;
         let count = 50;
         if(type === 'rain') count = 100;
         if(type === 'hail') count = 80;
         if(type === 'snow') count = 60;
         if(type === 'leaf') count = 40;
         if(type === 'sakura') count = 40;
-
+        if (isMobile) count = Math.floor(count / 2);
+       
         for (let i = 0; i < count; i++) {
             const particle = document.createElement('div');
             particle.classList.add('particle', type);
