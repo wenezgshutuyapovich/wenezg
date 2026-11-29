@@ -48,7 +48,7 @@ nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:bl
 .nl{margin-left:auto;display:flex;gap:20px;font-size:.92rem;align-items:center;}
 .nl a{color:var(--text-muted)} .nl a:hover{color:var(--text);text-decoration:none}
 
-.toggles { display: flex; gap: 12px; margin-left: 10px; }
+.toggles { display: flex; gap: 8px; margin-left: 10px; align-items: center;}
 .toggle-btn { background: none; border: none; cursor: pointer; padding: 5px; color: var(--text-muted); transition: color 0.3s; display: flex; align-items: center; justify-content: center;}
 .toggle-btn:hover { color: var(--accent); }
 .toggle-btn svg { width: 20px; height: 20px; fill: currentColor; }
@@ -139,7 +139,6 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
 
 .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px; transition: background 0.6s, border-color 0.6s;}
 
-/* Get in touch одной строкой */
 .contact-row {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
 }
@@ -169,8 +168,9 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     pointer-events: none; z-index: 9999; overflow: hidden;
 }
 .particle {
-    position: absolute; top: -10px; pointer-events: none;
+    position: absolute; top: -10vh; pointer-events: none;
 }
+
 /* Дождь */
 .particle.rain {
     width: 2px; height: 15px; background: rgba(150, 200, 255, 0.6);
@@ -178,8 +178,20 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 }
 @keyframes fallRain {
     0% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(100vh); opacity: 0.2; }
+    100% { transform: translateY(110vh); opacity: 0.2; }
 }
+
+/* Град */
+.particle.hail {
+    width: 6px; height: 6px; background: rgba(255, 255, 255, 0.8); border-radius: 50%;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    animation: fallHail linear infinite;
+}
+@keyframes fallHail {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0.6; }
+}
+
 /* Снег */
 .particle.snow {
     width: 8px; height: 8px; background: #fff; border-radius: 50%;
@@ -187,9 +199,10 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 }
 @keyframes fallSnow {
     0% { transform: translateY(0) translateX(0); opacity: 1; }
-    50% { transform: translateY(50vh) translateX(20px); }
-    100% { transform: translateY(100vh) translateX(-20px); opacity: 0.5; }
+    50% { transform: translateY(55vh) translateX(20px); }
+    100% { transform: translateY(110vh) translateX(-20px); opacity: 0.5; }
 }
+
 /* Листья */
 .particle.leaf {
     font-size: 20px; animation: fallLeaf linear infinite;
@@ -198,9 +211,21 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 @keyframes fallLeaf {
     0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
     25% { transform: translateY(25vh) rotate(90deg) translateX(30px); }
-    50% { transform: translateY(50vh) rotate(180deg) translateX(-30px); }
-    75% { transform: translateY(75vh) rotate(270deg) translateX(30px); }
-    100% { transform: translateY(100vh) rotate(360deg) translateX(-30px); opacity: 0.5; }
+    50% { transform: translateY(55vh) rotate(180deg) translateX(-30px); }
+    75% { transform: translateY(85vh) rotate(270deg) translateX(30px); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-30px); opacity: 0.5; }
+}
+
+/* Сакура (розовые лепестки) */
+.particle.sakura {
+    font-size: 16px; animation: fallSakura linear infinite;
+    transform-origin: center;
+}
+@keyframes fallSakura {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+    33% { transform: translateY(33vh) rotate(120deg) translateX(40px); }
+    66% { transform: translateY(66vh) rotate(240deg) translateX(-40px); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.3; }
 }
 </style>
 <script type="application/ld+json">
@@ -244,7 +269,11 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <div class="toggles">
-                <!-- Кнопка Погоды -->
+                <!-- Кнопка выключения погоды -->
+                <button class="toggle-btn" id="weatherClear" title="Выключить погоду">
+                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM3.51 3.51l16.98 16.98-1.41 1.41L2.1 4.92 3.51 3.51z"/></svg>
+                </button>
+                <!-- Кнопка смены погоды -->
                 <button class="toggle-btn" id="weatherToggle" title="Сменить погоду">
                     <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                 </button>
@@ -284,7 +313,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                     GitHub
                 </a>
                 <a class="btn-social bg-steam" href="https://steamcommunity.com/id/wenezg/" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86 0 10.995l5.258 2.181a3.326 3.326 0 0 1 1.65-.439c.09 0 .18.004.269.01l2.346-3.41c-.006-.076-.01-.153-.01-.23a3.197 3.197 0 1 1 3.197 3.197c-.076 0-.152-.004-.227-.01l-3.41 2.342c.005.088.009.178.009.267a3.324 3.324 0 0 1-3.325 3.325c-1.574 0-2.889-1.1-3.215-2.598L.15 14.378C.929 19.838 5.887 24 11.979 24 18.592 24 24 18.592 24 11.979 24 5.365 18.592 0 11.979 0zM8.555 17.65l-1.11-.457a2.176 2.176 0 0 0 2.858-1.167 2.176 2.176 0 0 0-1.167-2.858 2.176 2.176 0 0 0-2.858 1.167l1.218.502a1.46 1.46 0 1 1-1.127 2.694l-.957 1.258a2.739 2.739 0 0 0 3.143-1.14zm4.866-4.627a2.326 2.326 0 1 1 0-4.652 2.326 2.326 0 0 1 0 4.652z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 7c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zm-9 0c.83 0 1.5.67 1.5 1.5S8.33 12 7.5 12 6 11.33 6 10.5 6.67 9 7.5 9zm-1.17 6.24l3.45 1.51c.72.3 1.55.48 2.42.48 2.48 0 4.5-1.6 4.5-3.57 0-.25-.06-.49-.16-.71l1.54-1.54c-.22 1.5-1.22 2.75-2.65 3.45l.73.73C17.05 15.86 15.03 17.5 12.5 17.5c-1.15 0-2.25-.28-3.22-.78l-2.95-1.29c-.26-.11-.4-.4-.29-.66.11-.25.39-.39.65-.28z"/></svg>
                     Steam
                 </a>
                 <a class="btn-social bg-pinterest" href="https://ru.pinterest.com/wenezg/" target="_blank">
@@ -348,8 +377,8 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 <footer><div class="wrap">© 2026 wenezg или же цутуяп</div></footer>
 
 <script>
+    // --- 1. Появление ---
     document.addEventListener("DOMContentLoaded", function() {
-        // 1. Появление
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -358,7 +387,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         }, { threshold: 0.1 });
         reveals.forEach(reveal => observer.observe(reveal));
 
-        // 2. Модалка
         const avatarTrigger = document.getElementById('avatarTrigger');
         const avatarModal = document.getElementById('avatarModal');
         if(avatarTrigger && avatarModal) {
@@ -367,26 +395,43 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         }
     });
 
-    // 3. Музыка (Рандомайзер)
+    // --- 2. Музыка (Исправленный рандомайзер) ---
     const audio = document.getElementById('bg-music');
     const soundToggle = document.getElementById('soundToggle');
     const iconOn = document.getElementById('icon-sound-on');
     const iconOff = document.getElementById('icon-sound-off');
+    
     let isMuted = false;
     let fadeInterval;
     let playQueue = [];
+    let lastPlayedTrack = null;
     let isAudioStarted = false;
     const targetVol = 0.25;
 
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
     function getRandomTrack() {
         if (playQueue.length === 0) {
+            // Создаем очередь от 1 до 7
             playQueue = [1, 2, 3, 4, 5, 6, 7];
-            for (let i = playQueue.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [playQueue[i], playQueue[j]] = [playQueue[j], playQueue[i]];
+            shuffleArray(playQueue);
+            
+            // Если первый трек новой очереди совпадает с последним сыгранным - меняем местами
+            if (playQueue[0] === lastPlayedTrack && playQueue.length > 1) {
+                let temp = playQueue[0];
+                playQueue[0] = playQueue[1];
+                playQueue[1] = temp;
             }
         }
-        return `ambient${playQueue.pop()}.mp3`;
+        // Забираем последний элемент (или первый, неважно)
+        lastPlayedTrack = playQueue.pop();
+        return `ambient${lastPlayedTrack}.mp3`;
     }
 
     function startAudio() {
@@ -446,7 +491,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         }
     });
 
-    // 4. Тема
+    // --- 3. Тема ---
     const themeToggle = document.getElementById('themeToggle');
     const iconMoon = document.getElementById('icon-moon');
     const iconSun = document.getElementById('icon-sun');
@@ -457,39 +502,54 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         else { iconMoon.style.display = 'block'; iconSun.style.display = 'none'; }
     });
 
-    // 5. Погода
+    // --- 4. Погода (Исправленная) ---
     const weatherToggle = document.getElementById('weatherToggle');
+    const weatherClear = document.getElementById('weatherClear');
     const weatherContainer = document.getElementById('weatherContainer');
-    let currentWeather = 'none'; // none, rain, snow, leaf
-
-    const leafEmojis = ['🍂', '🍁', '🍃'];
-
+    
+    const weatherTypes = ['rain', 'hail', 'snow', 'leaf', 'sakura'];
+    let currentWeatherIndex = -1; 
+    
     function clearWeather() {
         weatherContainer.innerHTML = '';
     }
 
     function generateWeather(type) {
         clearWeather();
-        if (type === 'none') return;
+        if (!type) return;
         
-        const count = type === 'rain' ? 80 : (type === 'snow' ? 50 : 30);
-        
+        let count = 50;
+        if(type === 'rain') count = 100;
+        if(type === 'hail') count = 80;
+        if(type === 'snow') count = 60;
+        if(type === 'leaf') count = 40;
+        if(type === 'sakura') count = 40;
+
         for (let i = 0; i < count; i++) {
             const particle = document.createElement('div');
             particle.classList.add('particle', type);
             
-            // Случайная позиция
             particle.style.left = Math.random() * 100 + 'vw';
             
-            // Случайная задержка, чтобы шли не кучей
-            particle.style.animationDelay = Math.random() * 5 + 's';
+            // Отрицательная задержка: частицы сразу распределены по экрану, не висят сверху
+            particle.style.animationDelay = (Math.random() * -10) + 's';
             
-            // Случайная скорость
-            const duration = type === 'rain' ? (Math.random() * 0.5 + 0.5) : (Math.random() * 5 + 5);
+            let duration = 5;
+            // Скорости: дождь/град быстрые, листья/сакура средние, снег медленный
+            if (type === 'rain') duration = Math.random() * 0.5 + 0.4;
+            if (type === 'hail') duration = Math.random() * 0.4 + 0.4;
+            if (type === 'snow') duration = Math.random() * 4 + 6;
+            if (type === 'leaf') duration = Math.random() * 3 + 4;
+            if (type === 'sakura') duration = Math.random() * 3 + 4;
+
             particle.style.animationDuration = duration + 's';
 
             if (type === 'leaf') {
-                particle.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+                const leaves = ['🍂', '🍁', '🍃'];
+                particle.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+            }
+            if (type === 'sakura') {
+                particle.textContent = '🌸';
             }
 
             weatherContainer.appendChild(particle);
@@ -497,15 +557,18 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     }
 
     weatherToggle.addEventListener('click', () => {
-        const types = ['rain', 'snow', 'leaf', 'none'];
-        let nextType = types[Math.floor(Math.random() * 3)]; // выбираем из первых 3
-        if (currentWeather === nextType) {
-            nextType = 'none'; // Если выпало то же самое, выключаем
-        }
-        
-        currentWeather = nextType;
-        generateWeather(nextType);
+        currentWeatherIndex = (currentWeatherIndex + 1) % weatherTypes.length;
+        generateWeather(weatherTypes[currentWeatherIndex]);
     });
+
+    weatherClear.addEventListener('click', () => {
+        currentWeatherIndex = -1;
+        clearWeather();
+    });
+
+    // Включение рандомной погоды при загрузке
+    currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
+    generateWeather(weatherTypes[currentWeatherIndex]);
 </script>
 </body>
 </html>
