@@ -707,9 +707,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         });
     });
 
-    // Рандом при загрузке
-    currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
-    setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 100);
+    // Рандом при загрузке (только для ПК)
+    if (window.innerWidth > 768) {
+        currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
+        setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 100);
+    }
+
 </script>
 </body>
 </html>
