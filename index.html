@@ -226,28 +226,23 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 .particle {
     position: absolute; top: -10vh; pointer-events: none;
 }
-/* Класс для плавного затухания старых частиц */
 .particle.fading-out {
     opacity: 0 !important;
-    transition: opacity 1.5s ease; /* Медленное исчезновение */
+    transition: opacity 1.5s ease;
 }
 
 /* Дождь */
 .particle.rain { width: 2px; height: 15px; background: rgba(150, 200, 255, 0.6); animation: fallRain linear infinite; }
 @keyframes fallRain { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110vh); opacity: 0.2; } }
-
 /* Град */
 .particle.hail { width: 6px; height: 6px; background: rgba(255, 255, 255, 0.8); border-radius: 50%; box-shadow: 0 0 4px rgba(255, 255, 255, 0.5); animation: fallHail linear infinite; }
 @keyframes fallHail { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110vh); opacity: 0.6; } }
-
 /* Снег */
 .particle.snow { width: 8px; height: 8px; background: #fff; border-radius: 50%; filter: blur(1px); animation: fallSnow linear infinite; }
 @keyframes fallSnow { 0% { transform: translateY(0) translateX(0); opacity: 1; } 50% { transform: translateY(55vh) translateX(20px); } 100% { transform: translateY(110vh) translateX(-20px); opacity: 0.5; } }
-
 /* Листья */
 .particle.leaf { font-size: 20px; animation: fallLeaf linear infinite; transform-origin: center; }
 @keyframes fallLeaf { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 25% { transform: translateY(25vh) rotate(90deg) translateX(30px); } 50% { transform: translateY(55vh) rotate(180deg) translateX(-30px); } 75% { transform: translateY(85vh) rotate(270deg) translateX(30px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(-30px); opacity: 0.5; } }
-
 /* Сакура */
 .particle.sakura { font-size: 16px; animation: fallSakura linear infinite; transform-origin: center; }
 @keyframes fallSakura { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 33% { transform: translateY(33vh) rotate(120deg) translateX(40px); } 66% { transform: translateY(66vh) rotate(240deg) translateX(-40px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.3; } }
@@ -291,6 +286,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         <a class="logo" href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">W<b>.</b></a>
         <div class="nl">
             <a href="#about">About</a>
+            <a href="#devices">My devices</a>
             <a href="#contact">Contact</a>
             <div class="toggles">
                 <button class="toggle-btn" id="weatherClear" title="Выключить погоду">
@@ -373,6 +369,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 <section class="sec reveal" id="about"><div class="wrap">
     <h2><span class="pfx">#</span> About me</h2>
     <p class="tag">Привет! Меня зовут wenezg (венезг/вэнэзг. Ударение на любую удобную вам к произношению букву.) а цутуяпка - это моя фурсона. Она Кицунэ девятихвостая лиса.<br><br>Её имя происходит от моего псевдонима и на латинице пишется как Shutuyap. Я - энтузиаст, изучающий различные сферы и направления. До сих пор нахожусь в поиске себя, буду рад любым знакомствам и опыту!</p>
+</div></section>
+
+<!-- Новый раздел My devices -->
+<section class="sec reveal" id="devices"><div class="wrap">
+    <h2><span class="pfx">#</span> My devices</h2>
+    <!-- Пока пусто, по твоей просьбе -->
 </div></section>
 
 <section class="sec contact reveal" id="contact"><div class="wrap">
@@ -551,7 +553,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         'music-on': { icon: '🎶', text: 'А Вот И Музычка! :D', color: '#ff8080' },
         'theme-light': { icon: '💡', text: 'Светло-то как!', color: '#ffd700' },
         'theme-dark': { icon: '🌙', text: 'Темнота... Глазкам Приятнее :3', color: '#7a7a9a' },
-        'hover': { icon: '👉', text: 'Хочешь Перейти? :0', color: '#ff8080' }
+        'hover': { icon: '👉', text: 'Хочешь Перейти? :O', color: '#ff8080' }
     };
     
     let currentWeatherIndex = -1; 
@@ -562,7 +564,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         if (!bubbleMessages[type] && !customText) return;
         const data = customText ? { text: customText, icon: customIcon || '✨', color: '#ff8080' } : bubbleMessages[type];
         
-        // Если облачко уже открыто, плавно меняем текст
         if (weatherBubble.classList.contains('active')) {
             bubbleContent.classList.add('fade-out');
             setTimeout(() => {
@@ -649,7 +650,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     weatherClear.addEventListener('click', () => {
         currentWeatherIndex = -1;
         const oldParticles = weatherContainer.querySelectorAll('.particle');
-        // Медленное исчезновение частиц
         oldParticles.forEach(p => {
             p.style.transition = 'opacity 1.5s ease';
             p.classList.add('fading-out');
@@ -662,13 +662,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     const socialButtons = document.querySelectorAll('a[data-hover="true"]');
     socialButtons.forEach(btn => {
         btn.addEventListener('mouseenter', () => {
-            // Если облачко уже показывает сообщение от темы или музыки, не перебиваем его сразу
             if (weatherBubble.classList.contains('active')) return;
 
             clearTimeout(hoverTimeout);
             hoverTimeout = setTimeout(() => {
                 triggerBubble('hover');
-            }, 500); // Небольшая задержка, чтобы при быстром пролете мышкой облачко не мигало
+            }, 500);
         });
     });
 
