@@ -518,17 +518,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     .particle.leaf { font-size: 10px; }           /* Было: 20px */
     .particle.sakura { font-size: 8px; }          /* Было: 16px */
 }
-
-    /* Блок Get in touch */
-    .contact-row { flex-direction: column; align-items: stretch; gap: 15px; }
-    .contact-info { text-align: center; align-items: center; }
-    .contact-buttons { flex-direction: column; width: 100%; }
-    .contact-buttons .btn-social { justify-content: center; width: 100%; padding: 12px; font-size: 0.95rem; }
-
-    /* Разделы (About, Devices) */
-    .sec { padding: 40px 0; }
-    .sec h2 { font-size: 1.4rem; text-align: center; }
-}
 </style>
 <script type="application/ld+json">
 {
@@ -555,7 +544,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 </head>
 <body>
 
-<audio id="bg-music" loop></audio>
+<audio id="bg-music" ></audio>
 
 <div class="modal-overlay" id="avatarModal">
     <img class="modal-img" src="avatar.jpg" alt="wenezg avatar">
@@ -696,11 +685,11 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
         <div class="device-visuals">
             <div class="png-slot">
-                <img src="device1.webp">
+                <img src="device1.webp" alt="Side View" loading="lazy" decoding="async">
                 <span class="png-caption">Side View</span>
             </div>
             <div class="png-slot">
-                <img src="device2.webp">
+                <img src="device2.webp" alt="Angled View" loading="lazy" decoding="async">
                 <span class="png-caption">Angled View</span>
             </div>
         </div>
