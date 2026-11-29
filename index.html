@@ -90,28 +90,28 @@
     align-items: center;
     justify-content: center;
     min-height: 210px;
+    cursor: pointer; /* Показываем, что на картинку можно нажать */
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .png-slot:nth-child(2) {
-    transform: translateY(14px); /* Лёгкая асимметрия для динамики */
+    transform: translateY(-6px); /* Подняли правую картинку выше */
 }
 .png-slot:hover {
-    transform: translateY(-8px) scale(1.04);
+    transform: translateY(-14px) scale(1.08); /* Усилили реакцию при наведении */
 }
 .png-slot img {
     max-width: 100%;
     max-height: 220px;
     object-fit: contain;
-    /* Свечение строго по контуру вырезанного PNG */
     filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(255, 128, 128, 0.25));
     transition: filter 0.35s ease;
-    animation: floatPng 5s ease-in-out infinite alternate;
+    animation: floatPng 3.8s ease-in-out infinite alternate; /* Ускорили и усилили анимацию */
 }
 .png-slot:nth-child(2) img {
-    animation-delay: -2.5s;
+    animation-delay: -1.9s;
 }
 .png-slot:hover img {
-    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 20px var(--accent));
+    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 24px var(--accent));
 }
 .png-caption {
     margin-top: 10px;
@@ -121,9 +121,10 @@
     opacity: 0.85;
 }
 @keyframes floatPng {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-7px); }
+    0% { transform: translateY(0px) rotate(-1.5deg) scale(1); }
+    100% { transform: translateY(-14px) rotate(1.5deg) scale(1.03); }
 }
+
 :root {
     --bg: #0b0b14;
     --text: #ecedf3;
@@ -580,11 +581,11 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         <div class="device-visuals">
             <div class="png-slot">
                 <img src="device1.png" alt="Мой ПК">
-                <span class="png-caption">System Unit</span>
+                <span class="png-caption"></span>
             </div>
             <div class="png-slot">
                 <img src="device2.png" alt="Мой монитор">
-                <span class="png-caption">Display / Setup</span>
+                <span class="png-caption"></span>
             </div>
         </div>
     </div>
@@ -615,7 +616,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 wenezg или же цутуяп</div></footer>
+<footer><div class="wrap">© 2026 wenezg</div></footer>
 
 <script>
     // 1. Появление и модалка
@@ -628,13 +629,37 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         }, { threshold: 0.1 });
         reveals.forEach(reveal => observer.observe(reveal));
 
-        const avatarTrigger = document.getElementById('avatarTrigger');
+             const avatarTrigger = document.getElementById('avatarTrigger');
         const avatarModal = document.getElementById('avatarModal');
-        if(avatarTrigger && avatarModal) {
-            avatarTrigger.addEventListener('click', () => avatarModal.classList.add('active'));
-            avatarModal.addEventListener('click', () => avatarModal.classList.remove('active'));
-        }
-    });
+        const modalImg = avatarModal ? avatarModal.querySelector('.modal-img') : null;
+        const modalCaption = avatarModal ? avatarModal.querySelector('.modal-caption') : null;
+        const deviceImgs = document.querySelectorAll('.png-slot img');
+
+        if (avatarTrigger && avatarModal && modalImg && modalCaption) {
+            // Открытие аватарки (с подписью)
+            avatarTrigger.addEventListener('click', () => {
+                modalImg.src = 'avatar.jpg';
+                modalImg.alt = 'wenezg avatar';
+                modalCaption.style.display = 'block';
+                avatarModal.classList.add('active');
+            });
+
+            // Открытие картинок девайсов (без подписи)
+            deviceImgs.forEach(img => {
+                img.addEventListener('click', () => {
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modalCaption.style.display = 'none';
+                    avatarModal.classList.add('active');
+                });
+            });
+
+            // Закрытие модального окна по клику на фон
+            avatarModal.addEventListener('click', (e) => {
+                if (e.target === avatarModal) {
+                    avatarModal.classList.remove('active');
+                }
+            });
 
     // 2. Музыка
     const audio = document.getElementById('bg-music');
