@@ -10,163 +10,131 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%22120%22%20fill%3D%22%23ff8080%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22152%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EW%D0%98%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
+/* --- ЦВЕТОВЫЕ ПЕРЕМЕННЫЕ И ТЕМЫ --- */
+:root {
+    --bg: #0b0b14;
+    --text: #ecedf3;
+    --text-muted: #9a9cb0;
+    --card-bg: #14141f;
+    --border: rgba(255,255,255,.09);
+    --nav-bg: rgba(10,10,18,.78);
+    --accent: #ff8080;
+}
+
+body.light-theme {
+    --bg: #f4f4f9;
+    --text: #1a1a24;
+    --text-muted: #5a5a6e;
+    --card-bg: #ffffff;
+    --border: rgba(0,0,0,.09);
+    --nav-bg: rgba(244,244,249,.78);
+    --accent: #e06060;
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"SF Mono", ui-monospace, Consolas, monospace;background:#0b0b14;color:#ecedf3;line-height:1.7;font-size:16.5px; overflow-x: hidden;}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:"SF Mono", ui-monospace, Consolas, "Courier New", monospace;line-height:1.15;margin:0 0 .5em}
-a{color:#ff8080;text-decoration:none} a:hover{text-decoration:underline}
-nav{position:sticky;top:0;z-index:50;background:rgba(10,10,18,.78);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.09)}
-.nv{display:flex;align-items:center;gap:18px;height:62px}
-.logo{font-weight:800;font-family:"SF Mono", ui-monospace, Consolas, "Courier New", monospace;font-size:1.05rem;color:#ecedf3}
-.logo b{color:#ff8080}
-.nl{margin-left:auto;display:flex;gap:20px;font-size:.92rem}
-.nl a{color:#9a9cb0} .nl a:hover{color:#ecedf3;text-decoration:none}
-header.hero{padding:92px 0 70px;position:relative;overflow:hidden}
 
-/* Анимированный фон (круг) */
+body{
+    margin:0;
+    font-family:"SF Mono", ui-monospace, Consolas, monospace;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    font-size:16.5px;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"SF Mono", ui-monospace, Consolas, "Courier New", monospace;line-height:1.15;margin:0 0 .5em; transition: color 0.6s ease;}
+a{color:var(--accent);text-decoration:none; transition: color 0.6s ease;} a:hover{text-decoration:underline}
+
+/* Навигация и переключатели */
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border); transition: background 0.6s, border-color 0.6s;}
+.nv{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--text);transition: color 0.6s;}
+.logo b{color:var(--accent); transition: color 0.6s;}
+.nl{margin-left:auto;display:flex;gap:20px;font-size:.92rem;align-items:center;}
+.nl a{color:var(--text-muted)} .nl a:hover{color:var(--text);text-decoration:none}
+
+.toggles { display: flex; gap: 12px; margin-left: 10px; }
+.toggle-btn { background: none; border: none; cursor: pointer; padding: 5px; color: var(--text-muted); transition: color 0.3s; display: flex; align-items: center; justify-content: center;}
+.toggle-btn:hover { color: var(--accent); }
+.toggle-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+header.hero{padding:92px 0 70px;position:relative;overflow:hidden; transition: background 0.6s;}
+
+/* Анимированные шары */
 .blob{
     position:absolute;
-    width:520px;
-    height:520px;
-    border-radius:50%;
-    filter:blur(110px);
-    opacity:.32;
-    background:#ff8080;
-    top:-180px;
-    right:-120px;
-    pointer-events:none;
+    width:520px; height:520px; border-radius:50%;
+    filter:blur(110px); opacity:.32; background:var(--accent);
+    pointer-events:none; transition: background 0.6s;
     animation: floatBlob 8s infinite alternate ease-in-out;
 }
+.blob-right { top:-180px; right:-120px; }
+.blob-left { bottom:-200px; left:-120px; animation-delay: -4s; } /* Сдвиг фазы, чтобы двигались вразнобой */
+
 @keyframes floatBlob {
     0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
     100% { transform: translate(-40px, 40px) scale(1.15); opacity: 0.45; }
 }
 
-.hero .wrap{display:flex;gap:38px;align-items:center;flex-wrap:wrap;position:relative}
+.hero .wrap{display:flex;gap:38px;align-items:center;flex-wrap:wrap;position:relative; z-index: 2;}
 
-/* Аватарка и подсказка */
-.avatar-container {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-}
-.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid #ff8080;flex:none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+/* Аватарка */
+.avatar-container { position: relative; display: inline-block; cursor: pointer; }
+.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);flex:none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.6s;}
 .avatar-container:hover .ava { transform: scale(1.05) rotate(3deg); }
 .avatar-tooltip {
-    position: absolute;
-    bottom: 110%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: #14141f;
-    border: 1px solid #ff8080;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    font-weight: bold;
+    position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: var(--card-bg); border: 1px solid var(--accent); color: var(--text);
+    padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.5); font-weight: bold;
 }
 .avatar-tooltip::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    margin-left: -6px;
-    border-width: 6px;
-    border-style: solid;
-    border-color: #ff8080 transparent transparent transparent;
+    content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+    border-width: 6px; border-style: solid; border-color: var(--accent) transparent transparent transparent;
 }
-.avatar-container:hover .avatar-tooltip {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
+.avatar-container:hover .avatar-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* Модальное окно аватарки */
+/* Модалка */
 .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(11, 11, 20, 0.95);
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(11, 11, 20, 0.95); z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
 }
-.modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
 .modal-img {
-    max-width: 85vw;
-    max-height: 75vh;
-    border-radius: 20px;
-    border: 4px solid #ff8080;
-    transform: scale(0.8);
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    object-fit: contain;
+    max-width: 85vw; max-height: 75vh; border-radius: 20px; border: 4px solid var(--accent);
+    transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); object-fit: contain;
 }
-.modal-overlay.active .modal-img {
-    transform: scale(1);
-}
-.modal-caption {
-    margin-top: 20px;
-    font-size: 1.2rem;
-    color: #ecedf3;
-    font-weight: bold;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-.modal-caption:hover {
-    color: #ff8080;
-}
+.modal-overlay.active .modal-img { transform: scale(1); }
+.modal-caption { margin-top: 20px; font-size: 1.2rem; color: #ecedf3; font-weight: bold; text-decoration: none; transition: color 0.2s; }
+.modal-caption:hover { color: var(--accent); }
 
-.kick{color:#ff8080;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px}
+/* Текст */
+.kick{color:var(--accent);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px; transition: color 0.6s;}
 h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
-.role{font-size:1.18rem;color:#9a9cb0;margin:2px 0 10px}
-.tag{max-width:560px;color:#9a9cb0}
+.role{font-size:1.18rem;color:var(--text-muted);margin:2px 0 10px; transition: color 0.6s;}
+.tag{max-width:560px;color:var(--text-muted); transition: color 0.6s;}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 
 /* Кнопки */
 .btn-social {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: #fff;
-    border: none;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #fff; border: none;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.3s;
     box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-    animation: breathe 3s infinite ease-in-out alternate;
 }
 .btn-social:hover {
     text-decoration: none;
-    transform: translateY(-4px) scale(1.08);
-    /* Уменьшили яркость и сделали свечение в цвет кнопки */
-    box-shadow: 0 8px 16px rgba(0,0,0,0.4), 0 0 12px currentColor;
+    transform: translateY(-6px) scale(1.1); /* Прыжок */
+    box-shadow: 0 12px 20px rgba(0,0,0,0.4), 0 0 15px currentColor;
     filter: brightness(1.1);
 }
-.btn-social:active {
-    transform: translateY(2px) scale(0.96);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
+.btn-social:active { transform: translateY(2px) scale(0.95); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 .btn-social svg { width: 18px; height: 18px; fill: currentColor; }
-
-/* Усиленная анимация пульсации */
-@keyframes breathe {
-    0% { transform: translateY(0) scale(1); }
-    100% { transform: translateY(-5px) scale(1.03); }
-}
 
 .bg-github { background-color: #333; }
 .bg-steam { background-color: #171a21; border: 1px solid #66c0f4; color: #66c0f4; }
@@ -179,26 +147,29 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
 .bg-vk { background-color: #0077FF; }
 .bg-telegram { background-color: #0088cc; }
 
-.sec{padding:58px 0;border-top:1px solid rgba(255,255,255,.09)}
+.sec{padding:58px 0;border-top:1px solid var(--border); transition: border-color 0.6s;}
 .sec h2{font-size:1.7rem;margin-bottom:26px}
-.pfx{color:#ff8080}
-.card{background:#14141f;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px}
-.contact .card{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
-.cmeta div{margin-bottom:6px;color:#9a9cb0} .cmeta b{color:#ecedf3}
-.cmeta a { color: inherit; transition: color 0.2s; }
-.cmeta a:hover { color: #ff8080; }
-footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9cb0;font-size:.85rem;text-align:center}
-@media(max-width:700px){ .hero .wrap{gap:22px} .nl{display:none} header.hero{padding:60px 0 44px} }
+.pfx{color:var(--accent); transition: color 0.6s;}
 
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px; transition: background 0.6s, border-color 0.6s;}
+.contact .card{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.cmeta div{margin-bottom:6px;color:var(--text-muted); transition: color 0.6s;} 
+.cmeta b{color:var(--text); transition: color 0.6s;}
+.cmeta a { color: inherit; transition: color 0.2s; }
+.cmeta a:hover { color: var(--accent); }
+.contact-text { width: 100%; margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; color: var(--text); }
+
+footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.85rem;text-align:center; transition: border-color 0.6s, color 0.6s;}
+
+@media(max-width:700px){ 
+    .hero .wrap{gap:22px} 
+    .nl a {display: none;} /* Скрываем текст ссылок на мобилках, оставляем иконки */
+    header.hero{padding:60px 0 44px} 
+    .contact .card { flex-direction: column; align-items: flex-start; }
 }
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
 </style>
 <script type="application/ld+json">
 {
@@ -225,65 +196,88 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 </head>
 <body>
 
-<audio id="bg-music" loop>
-    <source src="ambient.mp3" type="audio/mpeg">
-</audio>
+<!-- Аудио-плеер (скрипт сам подставит нужный src) -->
+<audio id="bg-music" loop></audio>
 
 <div class="modal-overlay" id="avatarModal">
     <img class="modal-img" src="avatar.jpg" alt="wenezg avatar">
     <a href="https://t.me/krilevskyhg" target="_blank" class="modal-caption">Телеграмм канал автора! Клик*</a>
 </div>
 
-<nav><div class="wrap nv"><a class="logo" href="#top">W<b>.</b></a><div class="nl"><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
-
-<header class="hero" id="top"><div class="blob"></div><div class="wrap">
-    <div class="avatar-container" id="avatarTrigger">
-        <img class="ava" src="avatar.jpg" alt="wenezg avatar">
-        <div class="avatar-tooltip">нажми на меня, что бы разглядеть лучше!</div>
-    </div>
-    
-    <div>
-        <div class="kick">HELLO, I'M</div>
-        <h1 class="name">wenezg или же цутуя́п</h1>
-        <div class="role">Интернет-Энтузиаст в Поисках Себя</div>
-        <div class="role">Any Pronouns</div>
-        
-        <div class="cta">
-            <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-            </a>
-            <a class="btn-social bg-steam" href="https://steamcommunity.com/id/wenezg/" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86 0 10.995l5.258 2.181a3.326 3.326 0 0 1 1.65-.439c.09 0 .18.004.269.01l2.346-3.41c-.006-.076-.01-.153-.01-.23a3.197 3.197 0 1 1 3.197 3.197c-.076 0-.152-.004-.227-.01l-3.41 2.342c.005.088.009.178.009.267a3.324 3.324 0 0 1-3.325 3.325c-1.574 0-2.889-1.1-3.215-2.598L.15 14.378C.929 19.838 5.887 24 11.979 24 18.592 24 24 18.592 24 11.979 24 5.365 18.592 0 11.979 0zM8.555 17.65l-1.11-.457a2.176 2.176 0 0 0 2.858-1.167 2.176 2.176 0 0 0-1.167-2.858 2.176 2.176 0 0 0-2.858 1.167l1.218.502a1.46 1.46 0 1 1-1.127 2.694l-.957 1.258a2.739 2.739 0 0 0 3.143-1.14zm4.866-4.627a2.326 2.326 0 1 1 0-4.652 2.326 2.326 0 0 1 0 4.652z"/></svg>
-                Steam
-            </a>
-            <a class="btn-social bg-pinterest" href="https://ru.pinterest.com/wenezg/" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.195 0 7.461 2.981 7.461 6.965 0 4.159-2.622 7.505-6.259 7.505-1.222 0-2.371-.635-2.763-1.385l-.753 2.87c-.273 1.047-1.009 2.359-1.504 3.157 1.077.328 2.221.505 3.405.505 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.005 12.017.005V0z"/></svg>
-                Pinterest
-            </a>
-            <a class="btn-social bg-reddit" href="https://www.reddit.com/user/wenezg/" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.91 2.961.91.477 0 2.119-.068 2.961-.91a.361.361 0 0 0 .014-.486.344.344 0 0 0-.485-.015c-.508.508-1.574.617-2.49.617-.916 0-1.982-.11-2.49-.617a.344.344 0 0 0-.24-.055z"/></svg>
-                Reddit
-            </a>
-            <a class="btn-social bg-youtube" href="https://www.youtube.com/@wenezgshutuyapovich" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                YouTube
-            </a>
-            <a class="btn-social bg-tiktok" href="https://www.tiktok.com/@wenezgshutuyapovich" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.25c0 2.42-1.12 4.84-3.12 6.18-2.02 1.35-4.7 1.58-6.93.58-2.22-1.01-3.8-3.25-4.02-5.72-.22-2.46.83-4.99 2.78-6.51 1.93-1.52 4.6-1.84 6.93-.88V1.16c.01-.42.01-.84.02-1.14zm-2.15 10.57c-1.54.05-3.08.9-3.84 2.26-.76 1.36-.68 3.16.21 4.43.88 1.27 2.47 1.85 3.98 1.45 1.51-.39 2.65-1.76 2.85-3.31.03-.23.03-.47.03-.71V6.79c-.01-.04-.01-.08-.01-.12-.02-1.5-.9-2.91-2.24-3.63v7.55z"/></svg>
-                TikTok
-            </a>
-            <a class="btn-social bg-twitch" href="https://www.twitch.tv/wenezg" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-                Twitch
-            </a>
-            <a class="btn-social bg-roblox" href="https://www.roblox.com/users/3008319373/profile" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M18.926 23.998L0 18.892 5.075.002 24 5.108 18.926 23.998zM10.52 8.523l-2.57 8.97 4.68 1.05 2.57-8.97-4.68-1.05z"/></svg>
-                Roblox
-            </a>
+<nav>
+    <div class="wrap nv">
+        <a class="logo" href="#top">W<b>.</b></a>
+        <div class="nl">
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <div class="toggles">
+                <!-- Кнопка Музыки -->
+                <button class="toggle-btn" id="soundToggle" title="Вкл/Выкл звук">
+                    <svg id="icon-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    <svg id="icon-sound-off" viewBox="0 0 24 24" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                </button>
+                <!-- Кнопка Темы -->
+                <button class="toggle-btn" id="themeToggle" title="Сменить тему">
+                    <svg id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+                    <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+                </button>
+            </div>
         </div>
     </div>
-</div></header>
+</nav>
+
+<header class="hero" id="top">
+    <div class="blob blob-right"></div>
+    <div class="blob blob-left"></div>
+    <div class="wrap">
+        <div class="avatar-container" id="avatarTrigger">
+            <img class="ava" src="avatar.jpg" alt="wenezg avatar">
+            <div class="avatar-tooltip">нажми на меня, что бы разглядеть лучше!</div>
+        </div>
+        
+        <div>
+            <div class="kick">HELLO, I'M</div>
+            <h1 class="name">wenezg или же цутуя́п</h1>
+            <div class="role">Интернет-Энтузиаст в Поисках Себя</div>
+            <div class="role">Any Pronouns</div>
+            
+            <div class="cta">
+                <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <a class="btn-social bg-steam" href="https://steamcommunity.com/id/wenezg/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86 0 10.995l5.258 2.181a3.326 3.326 0 0 1 1.65-.439c.09 0 .18.004.269.01l2.346-3.41c-.006-.076-.01-.153-.01-.23a3.197 3.197 0 1 1 3.197 3.197c-.076 0-.152-.004-.227-.01l-3.41 2.342c.005.088.009.178.009.267a3.324 3.324 0 0 1-3.325 3.325c-1.574 0-2.889-1.1-3.215-2.598L.15 14.378C.929 19.838 5.887 24 11.979 24 18.592 24 24 18.592 24 11.979 24 5.365 18.592 0 11.979 0zM8.555 17.65l-1.11-.457a2.176 2.176 0 0 0 2.858-1.167 2.176 2.176 0 0 0-1.167-2.858 2.176 2.176 0 0 0-2.858 1.167l1.218.502a1.46 1.46 0 1 1-1.127 2.694l-.957 1.258a2.739 2.739 0 0 0 3.143-1.14zm4.866-4.627a2.326 2.326 0 1 1 0-4.652 2.326 2.326 0 0 1 0 4.652z"/></svg>
+                    Steam
+                </a>
+                <a class="btn-social bg-pinterest" href="https://ru.pinterest.com/wenezg/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.195 0 7.461 2.981 7.461 6.965 0 4.159-2.622 7.505-6.259 7.505-1.222 0-2.371-.635-2.763-1.385l-.753 2.87c-.273 1.047-1.009 2.359-1.504 3.157 1.077.328 2.221.505 3.405.505 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.005 12.017.005V0z"/></svg>
+                    Pinterest
+                </a>
+                <a class="btn-social bg-reddit" href="https://www.reddit.com/user/wenezg/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.91 2.961.91.477 0 2.119-.068 2.961-.91a.361.361 0 0 0 .014-.486.344.344 0 0 0-.485-.015c-.508.508-1.574.617-2.49.617-.916 0-1.982-.11-2.49-.617a.344.344 0 0 0-.24-.055z"/></svg>
+                    Reddit
+                </a>
+                <a class="btn-social bg-youtube" href="https://www.youtube.com/@wenezgshutuyapovich" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    YouTube
+                </a>
+                <a class="btn-social bg-tiktok" href="https://www.tiktok.com/@wenezgshutuyapovich" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.25c0 2.42-1.12 4.84-3.12 6.18-2.02 1.35-4.7 1.58-6.93.58-2.22-1.01-3.8-3.25-4.02-5.72-.22-2.46.83-4.99 2.78-6.51 1.93-1.52 4.6-1.84 6.93-.88V1.16c.01-.42.01-.84.02-1.14zm-2.15 10.57c-1.54.05-3.08.9-3.84 2.26-.76 1.36-.68 3.16.21 4.43.88 1.27 2.47 1.85 3.98 1.45 1.51-.39 2.65-1.76 2.85-3.31.03-.23.03-.47.03-.71V6.79c-.01-.04-.01-.08-.01-.12-.02-1.5-.9-2.91-2.24-3.63v7.55z"/></svg>
+                    TikTok
+                </a>
+                <a class="btn-social bg-twitch" href="https://www.twitch.tv/wenezg" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                    Twitch
+                </a>
+                <a class="btn-social bg-roblox" href="https://www.roblox.com/users/3008319373/profile" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18.926 23.998L0 18.892 5.075.002 24 5.108 18.926 23.998zM10.52 8.523l-2.57 8.97 4.68 1.05 2.57-8.97-4.68-1.05z"/></svg>
+                    Roblox
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
 
 <section class="sec reveal" id="about"><div class="wrap">
     <h2><span class="pfx">#</span> About me</h2>
@@ -296,6 +290,7 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
         <div class="cmeta">
             <div>📍 <a href="https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8" target="_blank">Russian Federation, Far East</a></div>
         </div>
+        <div class="contact-text">Можешь написать мне сюда:</div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <a class="btn-social bg-telegram" href="https://t.me/wenezg" target="_blank">
                 <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -312,72 +307,136 @@ footer{padding:34px 0 44px;border-top:1px solid rgba(255,255,255,.09);color:#9a9
 <footer><div class="wrap">© 2026 wenezg или же цутуяп</div></footer>
 
 <script>
+    // --- 1. Логика появления ---
     document.addEventListener("DOMContentLoaded", function() {
         const reveals = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
             });
         }, { threshold: 0.1 });
         reveals.forEach(reveal => observer.observe(reveal));
 
+        // Модалка аватарки
         const avatarTrigger = document.getElementById('avatarTrigger');
         const avatarModal = document.getElementById('avatarModal');
         if(avatarTrigger && avatarModal) {
-            avatarTrigger.addEventListener('click', () => {
-                avatarModal.classList.add('active');
-            });
-            avatarModal.addEventListener('click', () => {
-                avatarModal.classList.remove('active');
-            });
+            avatarTrigger.addEventListener('click', () => avatarModal.classList.add('active'));
+            avatarModal.addEventListener('click', () => avatarModal.classList.remove('active'));
         }
     });
 
+    // --- 2. Логика музыки (Рандомайзер на 7 треков) ---
     const audio = document.getElementById('bg-music');
-    if (audio) {
-        let fadeInterval;
-        const fadeDuration = 4000;
-        const steps = 40;
-        const stepTime = fadeDuration / steps;
-        const targetVolume = 0.25;
+    const soundToggle = document.getElementById('soundToggle');
+    const iconOn = document.getElementById('icon-sound-on');
+    const iconOff = document.getElementById('icon-sound-off');
+    
+    let isMuted = false;
+    let currentVol = 0.25;
+    const targetVol = 0.25;
+    let fadeInterval;
+    let playQueue = [];
+    let isAudioStarted = false;
 
-        audio.volume = 0;
-        const startAudio = () => {
-            audio.play().then(() => {
-                let vol = 0;
-                fadeInterval = setInterval(() => {
-                    vol += targetVolume / steps;
-                    if (vol >= targetVolume) { vol = targetVolume; clearInterval(fadeInterval); }
-                    audio.volume = vol;
-                }, stepTime);
-            }).catch(e => console.log("Автоплей заблокирован браузером"));
-        };
-
-        // Пытаемся запустить сразу
-        startAudio();
-
-        // Если браузер заблокировал, запускаем по первому клику
-        document.body.addEventListener('click', function initAudio() {
-            if (audio.paused) startAudio();
-            document.body.removeEventListener('click', initAudio);
-        });
-
-        audio.addEventListener('timeupdate', () => {
-            if (audio.duration && (audio.duration - audio.currentTime < 3)) {
-                let vol = audio.volume;
-                audio.volume = Math.max(0, vol - 0.02);
+    function getRandomTrack() {
+        if (playQueue.length === 0) {
+            // Заполняем очередь от 1 до 7
+            playQueue = [1, 2, 3, 4, 5, 6, 7];
+            // Шафлим (Фишер-Йетс)
+            for (let i = playQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [playQueue[i], playQueue[j]] = [playQueue[j], playQueue[i]];
             }
-        });
-
-        audio.addEventListener('ended', () => {
-            audio.currentTime = 0;
-            audio.volume = 0;
-            startAudio();
-        });
+        }
+        return `ambient${playQueue.pop()}.mp3`;
     }
+
+    function startAudio() {
+        if (!isAudioStarted || audio.ended) {
+            audio.src = getRandomTrack();
+            audio.volume = 0;
+            isAudioStarted = true;
+        }
+        
+        audio.play().then(() => {
+            if (!isMuted) fadeIn();
+        }).catch(e => console.log("Автоплей заблокирован браузером. Ждем клика..."));
+    }
+
+    function fadeIn() {
+        clearInterval(fadeInterval);
+        let vol = audio.volume;
+        fadeInterval = setInterval(() => {
+            vol += 0.02;
+            if (vol >= targetVol) { vol = targetVol; clearInterval(fadeInterval); }
+            audio.volume = vol;
+        }, 100);
+    }
+
+    function fadeOutAndStop(callback) {
+        clearInterval(fadeInterval);
+        let vol = audio.volume;
+        fadeInterval = setInterval(() => {
+            vol -= 0.02;
+            if (vol <= 0) { 
+                vol = 0; 
+                clearInterval(fadeInterval); 
+                if(callback) callback(); 
+            }
+            audio.volume = vol;
+        }, 50);
+    }
+
+    // Автозапуск при загрузке
+    startAudio();
+    document.body.addEventListener('click', function initAudio() {
+        if (audio.paused && !isMuted) startAudio();
+        document.body.removeEventListener('click', initAudio);
+    });
+
+    // Плавное затухание в конце (за 3 сек)
+    audio.addEventListener('timeupdate', () => {
+        if (audio.duration && (audio.duration - audio.currentTime < 3) && !isMuted) {
+            audio.volume = Math.max(0, audio.volume - 0.01);
+        }
+    });
+
+    // Переключение трека
+    audio.addEventListener('ended', () => {
+        audio.src = getRandomTrack();
+        audio.volume = 0;
+        startAudio();
+    });
+
+    // Кнопка мьюта
+    soundToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        if (isMuted) {
+            iconOn.style.display = 'none'; iconOff.style.display = 'block';
+            fadeOutAndStop();
+        } else {
+            iconOn.style.display = 'block'; iconOff.style.display = 'none';
+            if (audio.paused) startAudio();
+            else fadeIn();
+        }
+    });
+
+    // --- 3. Логика переключения темы ---
+    const themeToggle = document.getElementById('themeToggle');
+    const iconMoon = document.getElementById('icon-moon');
+    const iconSun = document.getElementById('icon-sun');
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const isLight = document.body.classList.contains('light-theme');
+        
+        if (isLight) {
+            iconMoon.style.display = 'none'; iconSun.style.display = 'block';
+        } else {
+            iconMoon.style.display = 'block'; iconSun.style.display = 'none';
+        }
+    });
 </script>
 </body>
 </html>
