@@ -10,6 +10,73 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%22120%22%20fill%3D%22%23ff8080%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22152%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EW%D0%98%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
+
+    /* Карточки девайсов */
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.device-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.6s;
+}
+.device-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+.device-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+.device-icon {
+    font-size: 1.6rem;
+}
+.device-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+.device-sub {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+.specs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+.specs-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 6px;
+}
+.specs-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.spec-name {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.spec-val {
+    color: var(--text);
+    text-align: right;
+    font-weight: 600;
+}
+
 :root {
     --bg: #0b0b14;
     --text: #ecedf3;
@@ -407,8 +474,27 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     <p class="tag">Привет! Меня зовут wenezg (венезг/вэнэзг. Ударение на любую удобную вам к произношению букву.) а цутуяпка - это моя фурсона. Она Кицунэ девятихвостая лиса.<br><br>Её имя происходит от моего псевдонима и на латинице пишется как Shutuyap. Я - энтузиаст, изучающий различные сферы и направления. До сих пор нахожусь в поиске себя, буду рад любым знакомствам и опыту!</p>
 </div></section>
 
-<section class="sec reveal" id="devices"><div class="wrap">
+</div><section class="sec reveal" id="devices"><div class="wrap">
     <h2><span class="pfx">#</span> My devices</h2>
+    <div class="devices-grid">
+        <div class="card device-card">
+            <div class="device-header">
+                <span class="device-icon">🖥️</span>
+                <div>
+                    <h3 class="device-title">Main PC</h3>
+                    <div class="device-sub">Arch Linux / Windows 10</div>
+                </div>
+            </div>
+            <ul class="specs-list">
+                <li><span class="spec-name">CPU:</span><span class="spec-val">Intel Core i3-6100</span></li>
+                <li><span class="spec-name">GPU:</span><span class="spec-val">NVIDIA GeForce GTX 1050</span></li>
+                <li><span class="spec-name">RAM:</span><span class="spec-val">1 планка DDR4 (в планах апгрейд)</span></li>
+                <li><span class="spec-name">PSU:</span><span class="spec-val">DEEPCOOL 550W</span></li>
+                <li><span class="spec-name">Case:</span><span class="spec-val">Defender Nova Cube</span></li>
+                <li><span class="spec-name">Monitor:</span><span class="spec-val">Tiansu (58-TS8MX73-L92)</span></li>
+            </ul>
+        </div>
+    </div>
 </div></section>
 
 <section class="sec contact reveal" id="contact"><div class="wrap">
