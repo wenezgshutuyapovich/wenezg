@@ -752,35 +752,42 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         }, { threshold: 0.1 });
         reveals.forEach(reveal => observer.observe(reveal));
 
-             const avatarTrigger = document.getElementById('avatarTrigger');
+                   const avatarTrigger = document.getElementById('avatarTrigger');
         const avatarModal = document.getElementById('avatarModal');
         const modalImg = avatarModal ? avatarModal.querySelector('.modal-img') : null;
         const modalCaption = avatarModal ? avatarModal.querySelector('.modal-caption') : null;
-        const deviceImgs = document.querySelectorAll('.png-slot img');
+        const deviceSlots = document.querySelectorAll('.png-slot');
+
+        function openModal(src, alt, showCaption) {
+            if (!avatarModal || !modalImg || !modalCaption) return;
+            modalCaption.style.display = showCaption ? 'block' : 'none';
+            modalImg.style.opacity = '0';
+            modalImg.onload = () => { modalImg.style.opacity = '1'; };
+            modalImg.src = src;
+            modalImg.alt = alt;
+            if (modalImg.complete) modalImg.style.opacity = '1';
+            avatarModal.classList.add('active');
+        }
 
         if (avatarTrigger && avatarModal && modalImg && modalCaption) {
-            // Открытие аватарки (с подписью)
+            // Открытие аватарки
             avatarTrigger.addEventListener('click', () => {
-                modalImg.src = 'avatar.jpg';
-                modalImg.alt = 'wenezg avatar';
-                modalCaption.style.display = 'block';
-                avatarModal.classList.add('active');
+                openModal('avatar.jpg', 'wenezg avatar', true);
             });
 
-            // Открытие картинок девайсов (без подписи)
-            deviceImgs.forEach(img => {
-                img.addEventListener('click', () => {
-                    modalImg.src = img.src;
-                    modalImg.alt = img.alt;
-                    modalCaption.style.display = 'none';
-                    avatarModal.classList.add('active');
+            // Открытие картинок девайсов (срабатывает по клику на всю карточку .png-slot)
+            deviceSlots.forEach(slot => {
+                slot.addEventListener('click', () => {
+                    const img = slot.querySelector('img');
+                    if (img) openModal(img.src, img.alt, false);
                 });
             });
 
-            // Закрытие модального окна по клику на фон
+            // Закрытие модального окна и мгновенная очистка старой картинки
             avatarModal.addEventListener('click', (e) => {
                 if (e.target === avatarModal) {
                     avatarModal.classList.remove('active');
+                    modalImg.removeAttribute('src');
                 }
             });
         }
