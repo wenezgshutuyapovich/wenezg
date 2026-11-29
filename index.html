@@ -161,7 +161,7 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 .tag{max-width:560px;color:var(--text-muted); transition: color 0.6s;}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 
-/* Кнопки (Размер откачен) */
+/* Кнопки */
 .btn-social {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #fff; border: none;
@@ -229,65 +229,28 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 /* Класс для плавного затухания старых частиц */
 .particle.fading-out {
     opacity: 0 !important;
-    transition: opacity 0.6s ease;
+    transition: opacity 1.5s ease; /* Медленное исчезновение */
 }
 
 /* Дождь */
-.particle.rain {
-    width: 2px; height: 15px; background: rgba(150, 200, 255, 0.6);
-    animation: fallRain linear infinite;
-}
-@keyframes fallRain {
-    0% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(110vh); opacity: 0.2; }
-}
+.particle.rain { width: 2px; height: 15px; background: rgba(150, 200, 255, 0.6); animation: fallRain linear infinite; }
+@keyframes fallRain { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110vh); opacity: 0.2; } }
 
 /* Град */
-.particle.hail {
-    width: 6px; height: 6px; background: rgba(255, 255, 255, 0.8); border-radius: 50%;
-    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
-    animation: fallHail linear infinite;
-}
-@keyframes fallHail {
-    0% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(110vh); opacity: 0.6; }
-}
+.particle.hail { width: 6px; height: 6px; background: rgba(255, 255, 255, 0.8); border-radius: 50%; box-shadow: 0 0 4px rgba(255, 255, 255, 0.5); animation: fallHail linear infinite; }
+@keyframes fallHail { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110vh); opacity: 0.6; } }
 
 /* Снег */
-.particle.snow {
-    width: 8px; height: 8px; background: #fff; border-radius: 50%;
-    filter: blur(1px); animation: fallSnow linear infinite;
-}
-@keyframes fallSnow {
-    0% { transform: translateY(0) translateX(0); opacity: 1; }
-    50% { transform: translateY(55vh) translateX(20px); }
-    100% { transform: translateY(110vh) translateX(-20px); opacity: 0.5; }
-}
+.particle.snow { width: 8px; height: 8px; background: #fff; border-radius: 50%; filter: blur(1px); animation: fallSnow linear infinite; }
+@keyframes fallSnow { 0% { transform: translateY(0) translateX(0); opacity: 1; } 50% { transform: translateY(55vh) translateX(20px); } 100% { transform: translateY(110vh) translateX(-20px); opacity: 0.5; } }
 
 /* Листья */
-.particle.leaf {
-    font-size: 20px; animation: fallLeaf linear infinite;
-    transform-origin: center;
-}
-@keyframes fallLeaf {
-    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
-    25% { transform: translateY(25vh) rotate(90deg) translateX(30px); }
-    50% { transform: translateY(55vh) rotate(180deg) translateX(-30px); }
-    75% { transform: translateY(85vh) rotate(270deg) translateX(30px); }
-    100% { transform: translateY(110vh) rotate(360deg) translateX(-30px); opacity: 0.5; }
-}
+.particle.leaf { font-size: 20px; animation: fallLeaf linear infinite; transform-origin: center; }
+@keyframes fallLeaf { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 25% { transform: translateY(25vh) rotate(90deg) translateX(30px); } 50% { transform: translateY(55vh) rotate(180deg) translateX(-30px); } 75% { transform: translateY(85vh) rotate(270deg) translateX(30px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(-30px); opacity: 0.5; } }
 
 /* Сакура */
-.particle.sakura {
-    font-size: 16px; animation: fallSakura linear infinite;
-    transform-origin: center;
-}
-@keyframes fallSakura {
-    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
-    33% { transform: translateY(33vh) rotate(120deg) translateX(40px); }
-    66% { transform: translateY(66vh) rotate(240deg) translateX(-40px); }
-    100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.3; }
-}
+.particle.sakura { font-size: 16px; animation: fallSakura linear infinite; transform-origin: center; }
+@keyframes fallSakura { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 33% { transform: translateY(33vh) rotate(120deg) translateX(40px); } 66% { transform: translateY(66vh) rotate(240deg) translateX(-40px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.3; } }
 </style>
 <script type="application/ld+json">
 {
@@ -370,35 +333,35 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
             <div class="role">Any Pronouns</div>
             
             <div class="cta">
-                <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank">
+                <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                     GitHub
                 </a>
-                <a class="btn-social bg-steam" href="https://steamcommunity.com/id/wenezg/" target="_blank">
+                <a class="btn-social bg-steam" href="https://steamcommunity.com/id/wenezg/" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86 0 10.995l5.258 2.181a3.326 3.326 0 0 1 1.65-.439c.09 0 .18.004.269.01l2.346-3.41c-.006-.076-.01-.153-.01-.23a3.197 3.197 0 1 1 3.197 3.197c-.076 0-.152-.004-.227-.01l-3.41 2.342c.005.088.009.178.009.267a3.324 3.324 0 0 1-3.325 3.325c-1.574 0-2.889-1.1-3.215-2.598L.15 14.378C.929 19.838 5.887 24 11.979 24 18.592 24 24 18.592 24 11.979 24 5.365 18.592 0 11.979 0zM8.555 17.65l-1.11-.457a2.176 2.176 0 0 0 2.858-1.167 2.176 2.176 0 0 0-1.167-2.858 2.176 2.176 0 0 0-2.858 1.167l1.218.502a1.46 1.46 0 1 1-1.127 2.694l-.957 1.258a2.739 2.739 0 0 0 3.143-1.14zm4.866-4.627a2.326 2.326 0 1 1 0-4.652 2.326 2.326 0 0 1 0 4.652z"/></svg>
                     Steam
                 </a>
-                <a class="btn-social bg-pinterest" href="https://ru.pinterest.com/wenezg/" target="_blank">
+                <a class="btn-social bg-pinterest" href="https://ru.pinterest.com/wenezg/" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.195 0 7.461 2.981 7.461 6.965 0 4.159-2.622 7.505-6.259 7.505-1.222 0-2.371-.635-2.763-1.385l-.753 2.87c-.273 1.047-1.009 2.359-1.504 3.157 1.077.328 2.221.505 3.405.505 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.005 12.017.005V0z"/></svg>
                     Pinterest
                 </a>
-                <a class="btn-social bg-reddit" href="https://www.reddit.com/user/wenezg/" target="_blank">
+                <a class="btn-social bg-reddit" href="https://www.reddit.com/user/wenezg/" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.91 2.961.91.477 0 2.119-.068 2.961-.91a.361.361 0 0 0 .014-.486.344.344 0 0 0-.485-.015c-.508.508-1.574.617-2.49.617-.916 0-1.982-.11-2.49-.617a.344.344 0 0 0-.24-.055z"/></svg>
                     Reddit
                 </a>
-                <a class="btn-social bg-youtube" href="https://www.youtube.com/@wenezgshutuyapovich" target="_blank">
+                <a class="btn-social bg-youtube" href="https://www.youtube.com/@wenezgshutuyapovich" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     YouTube
                 </a>
-                <a class="btn-social bg-tiktok" href="https://www.tiktok.com/@wenezgshutuyapovich" target="_blank">
+                <a class="btn-social bg-tiktok" href="https://www.tiktok.com/@wenezgshutuyapovich" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.25c0 2.42-1.12 4.84-3.12 6.18-2.02 1.35-4.7 1.58-6.93.58-2.22-1.01-3.8-3.25-4.02-5.72-.22-2.46.83-4.99 2.78-6.51 1.93-1.52 4.6-1.84 6.93-.88V1.16c.01-.42.01-.84.02-1.14zm-2.15 10.57c-1.54.05-3.08.9-3.84 2.26-.76 1.36-.68 3.16.21 4.43.88 1.27 2.47 1.85 3.98 1.45 1.51-.39 2.65-1.76 2.85-3.31.03-.23.03-.47.03-.71V6.79c-.01-.04-.01-.08-.01-.12-.02-1.5-.9-2.91-2.24-3.63v7.55z"/></svg>
                     TikTok
                 </a>
-                <a class="btn-social bg-twitch" href="https://www.twitch.tv/wenezg" target="_blank">
+                <a class="btn-social bg-twitch" href="https://www.twitch.tv/wenezg" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
                     Twitch
                 </a>
-                <a class="btn-social bg-roblox" href="https://www.roblox.com/users/3008319373/profile" target="_blank">
+                <a class="btn-social bg-roblox" href="https://www.roblox.com/users/3008319373/profile" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M18.926 23.998L0 18.892 5.075.002 24 5.108 18.926 23.998zM10.52 8.523l-2.57 8.97 4.68 1.05 2.57-8.97-4.68-1.05z"/></svg>
                     Roblox
                 </a>
@@ -542,9 +505,11 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         isMuted = !isMuted;
         if (isMuted) {
             iconOn.style.display = 'none'; iconOff.style.display = 'block'; fadeOutAndStop();
+            triggerBubble('music-off');
         } else {
             iconOn.style.display = 'block'; iconOff.style.display = 'none';
             if (audio.paused) startAudio(); else fadeIn();
+            triggerBubble('music-on');
         }
     });
 
@@ -555,11 +520,17 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     themeToggle.addEventListener('click', () => {
         document.body.classList.toggle('light-theme');
         const isLight = document.body.classList.contains('light-theme');
-        if (isLight) { iconMoon.style.display = 'none'; iconSun.style.display = 'block'; }
-        else { iconMoon.style.display = 'block'; iconSun.style.display = 'none'; }
+        if (isLight) { 
+            iconMoon.style.display = 'none'; iconSun.style.display = 'block'; 
+            triggerBubble('theme-light');
+        }
+        else { 
+            iconMoon.style.display = 'block'; iconSun.style.display = 'none'; 
+            triggerBubble('theme-dark');
+        }
     });
 
-    // 4. Погода (Правильное плавное переключение)
+    // 4. Погода и Облачко
     const weatherToggle = document.getElementById('weatherToggle');
     const weatherClear = document.getElementById('weatherClear');
     const weatherContainer = document.getElementById('weatherContainer');
@@ -569,20 +540,27 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     const weatherText = document.getElementById('weatherText');
     
     const weatherTypes = ['rain', 'hail', 'snow', 'leaf', 'sakura'];
-    const weatherData = {
+    const bubbleMessages = {
         'rain': { icon: '🌧️', text: 'Дождливо... Мокро.', color: '#66b3ff' },
         'leaf': { icon: '🍂', text: 'Листопа-а-ад! =3', color: '#ff9933' },
         'snow': { icon: '❄️', text: 'Снежок... Прохладно.', color: '#e0f7fa' },
         'hail': { icon: '🌨️', text: 'Берегись, Град!', color: '#b0bec5' },
-        'sakura': { icon: '🌸', text: 'Сакура! Прям как в аниме UwU', color: '#ffb3d9' }
+        'sakura': { icon: '🌸', text: 'Сакура! Прям как в аниме UwU', color: '#ffb3d9' },
+        'clear': { icon: '☀️', text: 'Ясно! Солнышко ^^', color: '#ffcc00' },
+        'music-off': { icon: '🎵', text: 'А Куда Музыка Делась?...', color: '#9a9cb0' },
+        'music-on': { icon: '🎶', text: 'А Вот И Музычка! :D', color: '#ff8080' },
+        'theme-light': { icon: '💡', text: 'Светло-то как!', color: '#ffd700' },
+        'theme-dark': { icon: '🌙', text: 'Темнота... Глазкам Приятнее :3', color: '#7a7a9a' },
+        'hover': { icon: '👉', text: 'Хочешь Перейти? :0', color: '#ff8080' }
     };
     
     let currentWeatherIndex = -1; 
     let bubbleTimeout;
+    let hoverTimeout;
 
-    function showBubble(type) {
-        if (!weatherData[type]) return;
-        const data = weatherData[type];
+    function triggerBubble(type, customText = null, customIcon = null) {
+        if (!bubbleMessages[type] && !customText) return;
+        const data = customText ? { text: customText, icon: customIcon || '✨', color: '#ff8080' } : bubbleMessages[type];
         
         // Если облачко уже открыто, плавно меняем текст
         if (weatherBubble.classList.contains('active')) {
@@ -590,18 +568,19 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
             setTimeout(() => {
                 weatherIcon.textContent = data.icon;
                 weatherText.textContent = data.text;
+                weatherBubble.style.setProperty('--bubble-color', data.color);
+                weatherBubble.style.borderColor = data.color;
+                weatherBubble.style.color = data.color; 
                 bubbleContent.classList.remove('fade-out');
             }, 300);
         } else {
-            // Если облачко закрыто, просто заполняем и показываем
             weatherIcon.textContent = data.icon;
             weatherText.textContent = data.text;
+            weatherBubble.style.setProperty('--bubble-color', data.color);
+            weatherBubble.style.borderColor = data.color;
+            weatherBubble.style.color = data.color; 
             weatherBubble.classList.add('active');
         }
-
-        weatherBubble.style.setProperty('--bubble-color', data.color);
-        weatherBubble.style.borderColor = data.color;
-        weatherBubble.style.color = data.color; 
 
         clearTimeout(bubbleTimeout);
         bubbleTimeout = setTimeout(() => {
@@ -611,12 +590,8 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
     function generateWeather(type) {
         const oldParticles = weatherContainer.querySelectorAll('.particle');
-        
         if (oldParticles.length > 0) {
-            // Добавляем класс затухания СТАРЫМ частицам
             oldParticles.forEach(p => p.classList.add('fading-out'));
-            
-            // Ждем 600мс (длительность transition в CSS) и заменяем на новые
             setTimeout(() => { 
                 weatherContainer.innerHTML = ''; 
                 createParticles(type); 
@@ -628,7 +603,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
     function createParticles(type) {
         if (!type) return;
-        
         let count = 50;
         if(type === 'rain') count = 100;
         if(type === 'hail') count = 80;
@@ -639,7 +613,6 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         for (let i = 0; i < count; i++) {
             const particle = document.createElement('div');
             particle.classList.add('particle', type);
-            
             particle.style.left = Math.random() * 100 + 'vw';
             particle.style.animationDelay = (Math.random() * -10) + 's';
             
@@ -660,14 +633,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
                 particle.textContent = '🌸';
             }
             
-            // Плавное появление через CSS opacity
             particle.style.opacity = '0';
             setTimeout(() => { particle.style.opacity = '1'; }, 50);
 
             weatherContainer.appendChild(particle);
         }
-        
-        showBubble(type);
+        triggerBubble(type);
     }
 
     weatherToggle.addEventListener('click', () => {
@@ -678,14 +649,31 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
     weatherClear.addEventListener('click', () => {
         currentWeatherIndex = -1;
         const oldParticles = weatherContainer.querySelectorAll('.particle');
-        oldParticles.forEach(p => p.classList.add('fading-out'));
-        setTimeout(() => { weatherContainer.innerHTML = ''; }, 600);
-        weatherBubble.classList.remove('active');
+        // Медленное исчезновение частиц
+        oldParticles.forEach(p => {
+            p.style.transition = 'opacity 1.5s ease';
+            p.classList.add('fading-out');
+        });
+        setTimeout(() => { weatherContainer.innerHTML = ''; }, 1500);
+        triggerBubble('clear');
+    });
+
+    // 5. Наведение на кнопки соцсетей (кроме Get in touch)
+    const socialButtons = document.querySelectorAll('a[data-hover="true"]');
+    socialButtons.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            // Если облачко уже показывает сообщение от темы или музыки, не перебиваем его сразу
+            if (weatherBubble.classList.contains('active')) return;
+
+            clearTimeout(hoverTimeout);
+            hoverTimeout = setTimeout(() => {
+                triggerBubble('hover');
+            }, 500); // Небольшая задержка, чтобы при быстром пролете мышкой облачко не мигало
+        });
     });
 
     // Рандом при загрузке
     currentWeatherIndex = Math.floor(Math.random() * weatherTypes.length);
-    // Небольшая задержка, чтобы DOM прогрузился
     setTimeout(() => { generateWeather(weatherTypes[currentWeatherIndex]); }, 100);
 </script>
 </body>
