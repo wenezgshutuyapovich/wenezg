@@ -190,11 +190,8 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 .pfx{color:var(--accent); transition: color 0.6s;}
 .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px; transition: background 0.6s, border-color 0.6s;}
 
-/* About me */
-.tag { line-height: 1.6; }
-
 /* My devices */
-.devices-showcase { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+.devices-showcase { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
 .device-card { display: flex; flex-direction: column; gap: 16px; transition: transform 0.3s ease, border-color 0.3s ease, background 0.6s; }
 .device-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 .device-header { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
@@ -227,7 +224,6 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 /* Картинки ПК с аурой DeepSkyBlue */
 .png-slot img {
     max-width: 100%; max-height: 220px; object-fit: contain;
-    /* Аура изначально DeepSkyBlue с пульсацией */
     filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px var(--deep-sky-blue));
     transition: filter 0.35s ease;
     animation: floatPng 3.8s ease-in-out infinite alternate;
@@ -297,10 +293,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 .spec-drawer::-webkit-scrollbar { width: 5px; }
 .spec-drawer::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
 
-/* Анимация контента при смене характеристик */
-.spec-content-fade {
-    animation: fadeInUp 0.4s ease forwards;
-}
+.spec-content-fade { animation: fadeInUp 0.4s ease forwards; }
 
 /* =========================================
    ЭФФЕКТЫ ПОГОДЫ (ЧАСТИЦЫ И ОБЛАКА)
@@ -309,15 +302,17 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 .particle { position: absolute; top: -10vh; pointer-events: none; }
 .particle.fading-out { opacity: 0 !important; transition: opacity 1.5s ease; }
 
-/* Медленные облака */
+/* Медленные облака, привязанные к шапке */
 .cloud-particle {
-    position: absolute;
-    font-size: 40px;
-    color: rgba(255, 255, 255, 0.15);
+    position: fixed;
+    top: 10vh; /* Чуть ниже навигации */
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.1);
     animation: floatCloud linear infinite;
     opacity: 0.8;
+    z-index: 0;
 }
-body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
+body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
 
 @keyframes floatCloud {
     0% { transform: translateX(-100px); }
@@ -337,57 +332,46 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
 @keyframes fallSakura { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 33% { transform: translateY(33vh) rotate(120deg) translateX(40px); } 66% { transform: translateY(66vh) rotate(240deg) translateX(-40px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.3; } }
 
 /* =========================================
-   АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ (MEDIA QUERIES)
+   АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ
    ========================================= */
 @media (max-width: 768px) {
-    /* Убираем шар */
     .blob-left { display: none; }
-
-    /* Карточки девайсов */
     .devices-showcase { grid-template-columns: 1fr; }
     .specs-list li { flex-direction: column; gap: 2px; }
     .spec-val { text-align: left; }
     .png-slot { min-height: 150px; }
     .png-slot:nth-child(2) { transform: none; }
 
-    /* Окно характеристик */
     .spec-drawer { top: auto; bottom: 14px; right: 14px; left: 14px; width: auto; max-height: 62vh; transform: translateY(24px) scale(0.98); }
     .spec-drawer.visible { transform: translateY(0) scale(1); }
     .spec-drawer-close { display: block; }
 
-    /* Убираем подсказки и облачко текста */
     .avatar-tooltip, .weather-bubble { display: none !important; }
 
-    /* Навигация */
     .nv { height: auto; padding: 15px 0; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .nl { margin-left: 0; flex-wrap: wrap; justify-content: center; width: 100%; }
     .nl a { font-size: 0.85rem; }
     .toggles { margin-left: 0; }
 
-    /* Главный экран */
     header.hero { padding: 40px 0; }
     .hero .wrap { flex-direction: column; text-align: center; gap: 20px; }
     h1.name { font-size: 2.2rem; }
     .role { font-size: 1rem; }
     .tag { margin: 0 auto; font-size: 0.95rem; }
     
-    /* Кнопки */
     .cta { justify-content: center; gap: 8px; }
     .btn-social { padding: 8px 14px; font-size: 0.8rem; }
     .btn-social svg { width: 16px; height: 16px; }
 
-    /* Get in touch */
     .contact-row { flex-direction: column; align-items: stretch; gap: 15px; }
     .contact-info { text-align: center; align-items: center; }
     .contact-buttons { flex-direction: column; width: 100%; }
     .contact-buttons .btn-social { justify-content: center; width: 100%; padding: 12px; font-size: 0.95rem; }
 
-    /* Секции */
     .sec { padding: 40px 0; }
     .sec h2 { font-size: 1.4rem; text-align: center; }
 
-    /* Погода: уменьшаем размеры и количество */
-    .cloud-particle { font-size: 24px; }
+    .cloud-particle { font-size: 32px; top: 5vh; }
     .particle.rain { width: 1px; height: 7.5px; }
     .particle.hail { width: 3px; height: 3px; }
     .particle.snow { width: 4px; height: 4px; }
@@ -420,22 +404,16 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
 </head>
 <body>
 
-<!-- Аудио-плеер -->
 <audio id="bg-music" loop></audio>
 
-<!-- Модальное окно для картинок -->
 <div class="modal-overlay" id="avatarModal">
     <div class="modal-spinner"></div>
     <img class="modal-img" alt="">
     <a href="https://t.me/krilevskyhg" target="_blank" class="modal-caption">Телеграмм канал автора! Клик*</a>
 </div>
 
-<!-- Контейнер для погоды -->
 <div class="weather-container" id="weatherContainer"></div>
 
-<!-- =========================================
-     НАВИГАЦИЯ
-     ========================================= -->
 <nav>
     <div class="wrap nv">
         <a class="logo" href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">W<b>.</b></a>
@@ -444,20 +422,20 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
             <a href="#devices">My devices</a>
             <a href="#contact">Contact</a>
             <div class="toggles">
-                <!-- Кнопка очистки погоды (включение облаков) -->
-                <button class="toggle-btn" id="weatherClear" title="Включить облака">
-                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-                </button>
-                <!-- Кнопка смены погоды -->
+                <!-- 1: Смена погоды (Иконка перечеркнутого облака, но действие смены) -->
                 <button class="toggle-btn" id="weatherToggle" title="Сменить погоду">
                     <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM3.51 3.51l16.98 16.98-1.41 1.41L2.1 4.92 3.51 3.51z"/></svg>
                 </button>
-                <!-- Кнопка музыки -->
+                <!-- 2: Очистка (Иконка обычного облака, но действие очистки) -->
+                <button class="toggle-btn" id="weatherClear" title="Оставить только облака">
+                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                </button>
+                <!-- 3: Музыка -->
                 <button class="toggle-btn" id="soundToggle" title="Вкл/Выкл звук">
                     <svg id="icon-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                     <svg id="icon-sound-off" viewBox="0 0 24 24" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                 </button>
-                <!-- Кнопка темы -->
+                <!-- 4: Тема -->
                 <button class="toggle-btn" id="themeToggle" title="Сменить тему">
                     <svg id="icon-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
                     <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
@@ -467,9 +445,6 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
     </div>
 </nav>
 
-<!-- =========================================
-     ГЛАВНЫЙ ЭКРАН (HERO)
-     ========================================= -->
 <header class="hero" id="top">
     <div class="blob blob-right"></div>
     <div class="blob blob-left"></div>
@@ -490,7 +465,6 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
             <div class="role">Интернет-Энтузиаст в Поисках Себя</div>
             <div class="role">Any Pronouns</div>
             
-            <!-- Кнопки соцсетей -->
             <div class="cta">
                 <a class="btn-social bg-github" href="https://github.com/wenezgshutuyapovich" target="_blank" data-hover="true">
                     <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -529,21 +503,16 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
     </div>
 </header>
 
-<!-- =========================================
-     СЕКЦИЯ ABOUT ME
-     ========================================= -->
 <section class="sec reveal" id="about"><div class="wrap">
     <h2><span class="pfx">#</span> About me</h2>
     <p class="tag">Привет! Меня зовут wenezg (венезг/вэнэзг. Ударение на любую удобную вам к произношению букву.) а цутуяпка - это моя фурсона. Она Кицунэ девятихвостая лиса.<br><br>Её имя происходит от моего псевдонима и на латинице пишется как Shutuyap. Я - энтузиаст, изучающий различные сферы и направления. До сих пор нахожусь в поиске себя, буду рад любым знакомствам и опыту!</p>
 </div></section>
 
-<!-- =========================================
-     СЕКЦИЯ MY DEVICES
-     ========================================= -->
 <section class="sec reveal" id="devices"><div class="wrap">
     <h2><span class="pfx">#</span> My devices</h2>
-    <div class="devices-showcase">
-        <!-- Карточка с характеристиками -->
+    
+    <div class="devices-showcase" style="margin-bottom: 28px;">
+        <!-- КАРТОЧКА 1: MAIN PC -->
         <div class="card device-card">
             <div class="device-header">
                 <span class="device-icon">🖥️</span>
@@ -571,16 +540,15 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
                 </li>
                 <li data-spec="case">
                     <span class="spec-name">Case:</span>
-                    <span class="spec-val">Defender Nova Cube <br> <a href="https://ru.deepcool.com/products/Cooling/fans/2021/13776.shtml?status=authorization" target="_blank" class="cooler-link">DEEPCOOL RF120W</a></span>
+                    <span class="spec-val">Defender Nova Cube</span>
                 </li>
-                <li data-spec="monitor">
-                    <span class="spec-name">Monitor:</span>
-                    <span class="spec-val">Tiansu 27" (2560×1440, IPS, HDR, 180 Hz)</span>
+                <li>
+                    <span class="spec-name">Coolers:</span>
+                    <span class="spec-val"><a href="https://ru.deepcool.com/products/Cooling/fans/2021/13776.shtml?status=authorization" target="_blank" class="cooler-link">DEEPCOOL RF120W</a></span>
                 </li>
             </ul>
         </div>
 
-        <!-- Визуальная часть (картинки ПК) -->
         <div class="device-visuals">
             <div class="png-slot">
                 <img src="device1.webp" alt="Side View" decoding="async" onerror="this.style.display='none'">
@@ -592,11 +560,37 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
             </div>
         </div>
     </div>
+
+    <!-- КАРТОЧКА 2: PERIPHERALS -->
+    <div class="devices-showcase">
+        <div class="card device-card">
+            <div class="device-header">
+                <span class="device-icon">🖱️</span>
+                <div>
+                    <h3 class="device-title">Peripherals</h3>
+                    <div class="device-sub">Мониторы и аксессуары</div>
+                </div>
+            </div>
+            <ul class="specs-list">
+                <li data-spec="monitor">
+                    <span class="spec-name">Monitor:</span>
+                    <span class="spec-val">Tiansu 27" (2560×1440, IPS, HDR, 180 Hz)</span>
+                </li>
+                <!-- Сюда можно будет добавить мышь и клавиатуру -->
+            </ul>
+        </div>
+
+        <!-- Пустая визуальная часть для периферии (на будущее) -->
+        <div class="device-visuals" style="opacity: 0.3;">
+            <div class="png-slot" style="cursor: default;">
+                <span style="font-size: 2rem; color: var(--text-muted);">🖼️</span>
+                <span class="png-caption">Image coming soon</span>
+            </div>
+        </div>
+    </div>
+
 </div></section>
 
-<!-- =========================================
-     СЕКЦИЯ GET IN TOUCH
-     ========================================= -->
 <section class="sec contact reveal" id="contact"><div class="wrap">
     <h2><span class="pfx">#</span> Get in touch</h2>
     <div class="card">
@@ -621,13 +615,11 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
     </div>
 </div></section>
 
-<!-- Всплывающее окно характеристик -->
 <div class="spec-drawer" id="specDrawer">
     <div class="spec-drawer-header">
         <span class="spec-drawer-title" id="specDrawerTitle">Характеристики</span>
         <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
     </div>
-    <!-- МЕСТО ДЛЯ КАРТИНКИ ХАРАКТЕРИСТИК -->
     <div class="spec-drawer-img" id="specDrawerImg"></div>
     <div class="spec-drawer-body" id="specDrawerBody"></div>
 </div>
@@ -873,15 +865,15 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
 
     // Создание облаков
     function createClouds() {
-        if (document.querySelector('.cloud-particle')) return; // Уже есть
+        if (document.querySelector('.cloud-particle')) return;
         const cloudCount = window.innerWidth <= 768 ? 3 : 6;
         for (let i = 0; i < cloudCount; i++) {
             const cloud = document.createElement('div');
             cloud.classList.add('cloud-particle');
             cloud.textContent = '☁️';
-            cloud.style.top = Math.random() * 40 + 'vh';
+            cloud.style.top = Math.random() * 30 + 'vh'; // Чуть выше
             cloud.style.left = Math.random() * 100 + 'vw';
-            cloud.style.animationDuration = (Math.random() * 40 + 40) + 's'; // Очень медленно
+            cloud.style.animationDuration = (Math.random() * 40 + 40) + 's';
             cloud.style.animationDelay = (Math.random() * -40) + 's';
             weatherContainer.appendChild(cloud);
         }
@@ -895,7 +887,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
 
     function generateWeather(type) {
         clearWeatherParticles();
-        document.querySelectorAll('.cloud-particle').forEach(c => c.remove()); // Убираем облака при смене погоды
+        document.querySelectorAll('.cloud-particle').forEach(c => c.remove());
 
         if (!type) return;
         
@@ -939,11 +931,14 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         triggerBubble(type);
     }
 
+    // ВАЖНО: Кнопки теперь работают правильно
+    // 1. weatherToggle - меняет погоду по кругу
     weatherToggle.addEventListener('click', () => {
         currentWeatherIndex = (currentWeatherIndex + 1) % weatherTypes.length;
         generateWeather(weatherTypes[currentWeatherIndex]);
     });
 
+    // 2. weatherClear - очищает всё и оставляет облака
     weatherClear.addEventListener('click', () => {
         currentWeatherIndex = -1;
         clearWeatherParticles();
@@ -951,7 +946,9 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         triggerBubble('clear');
     });
 
+    // =========================================
     // 5. НАВЕДЕНИЕ НА КНОПКИ
+    // =========================================
     const socialButtons = document.querySelectorAll('a[data-hover="true"]');
     socialButtons.forEach(btn => {
         btn.addEventListener('mouseenter', () => {
@@ -969,7 +966,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
     const specsData = {
         cpu: {
             title: 'Intel Core i3-6100 (3.7 GHz)',
-            img: 'cpu.webp', // <-- ТВОЯ КАРТИНКА ЗДЕСЬ
+            img: 'cpu.webp',
             html: `
                 <p>Популярный бюджетный процессор 6-го поколения (Skylake) конца 2015 года, ставший бестселлером для офисных и недорогих домашних ПК. На сегодняшний день морально устарел и подходит только для базовых повседневных задач.</p>
                 <h4>Основные характеристики</h4>
@@ -986,7 +983,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         },
         gpu: {
             title: 'NVIDIA GeForce GTX 1050 (2 ГБ)',
-            img: 'gpu.webp', // <-- ТВОЯ КАРТИНКА ЗДЕСЬ
+            img: 'gpu.webp',
             html: `
                 <p>Ультрабюджетная игровая видеокарта 2016 года на архитектуре Pascal. Сегодня годится для вывода изображения, старых хитов и нетребовательных онлайн-проектов, но в этом ПК она находится в мощном разгоне.</p>
                 <h4>Основные характеристики</h4>
@@ -1002,7 +999,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         },
         psu: {
             title: 'DeepCool PF550 (550 Вт)',
-            img: 'psu.webp', // <-- ТВОЯ КАРТИНКА ЗДЕСЬ
+            img: 'psu.webp',
             html: `
                 <p>Блок питания начального уровня. Честно выдает заявленную мощность и тихо работает при небольшой нагрузке, но имеет простую бюджетную схемотехнику.</p>
                 <h4>Основные характеристики</h4>
@@ -1019,7 +1016,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         },
         case: {
             title: 'Defender NovaCube',
-            img: 'case.webp', // <-- ТВОЯ КАРТИНКА ЗДЕСЬ
+            img: 'case.webp',
             html: `
                 <p>Компактный бюджетный корпус-«аквариум» (Mini-Tower) кубической формы с панорамным дизайном и двумя стеклянными стенками.</p>
                 <h4>Основные характеристики</h4>
@@ -1039,7 +1036,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         },
         monitor: {
             title: 'Tiansu 27" (2560×1440, IPS, 180 Гц)',
-            img: 'monitor.webp', // <-- ТВОЯ КАРТИНКА ЗДЕСЬ
+            img: 'monitor.webp',
             html: `
                 <p>Ультрабюджетный игровой 2K-монитор с высокой герцовкой и отличной матрицей за свою цену.</p>
                 <h4>Основные характеристики</h4>
@@ -1077,10 +1074,8 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
         specItems.forEach(el => el.classList.remove('is-active'));
         item.classList.add('is-active');
 
-        // Смена текста с анимацией
         specDrawerTitle.textContent = data.title;
         
-        // Картинка (с проверкой на наличие)
         if (data.img) {
             specDrawerImg.innerHTML = `<img src="${data.img}" alt="${data.title}" onerror="this.style.display='none'">`;
             specDrawerImg.style.display = 'flex';
@@ -1089,10 +1084,9 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
             specDrawerImg.style.display = 'none';
         }
 
-        // Текст
         specDrawerBody.innerHTML = data.html;
         specDrawerBody.classList.remove('spec-content-fade');
-        void specDrawerBody.offsetWidth; // Триггер рефлоу
+        void specDrawerBody.offsetWidth;
         specDrawerBody.classList.add('spec-content-fade');
 
         specDrawer.classList.add('visible');
@@ -1127,7 +1121,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.1); }
     // =========================================
     // 7. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
     // =========================================
-    // По умолчанию плывут только облака (без рандомной погоды)
+    // По умолчанию плывут только облака
     createClouds();
 </script>
 </body>
