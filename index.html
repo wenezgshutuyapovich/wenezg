@@ -187,6 +187,18 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
    ========================================= */
 .sec{padding:58px 0;border-top:1px solid var(--border); transition: border-color 0.6s;}
 .sec h2{font-size:1.7rem;margin-bottom:26px}
+ 
+   /* Плавное появление секций при прокрутке */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .pfx{color:var(--accent); transition: color 0.6s;}
 .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px; transition: background 0.6s, border-color 0.6s;}
 
@@ -834,7 +846,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     let bubbleTimeout;
     let hoverTimeout;
 
-    function triggerBubble(type, customText = null, customIcon = null) {
+       function triggerBubble(type, customText = null, customIcon = null, duration = 4500) {
         if (!bubbleMessages[type] && !customText) return;
         const data = customText ? { text: customText, icon: customIcon || '✨', color: '#ff8080' } : bubbleMessages[type];
         
@@ -860,7 +872,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         clearTimeout(bubbleTimeout);
         bubbleTimeout = setTimeout(() => {
             weatherBubble.classList.remove('active');
-        }, 4500);
+        }, duration);
     }
 
     // Создание облаков
@@ -1123,6 +1135,10 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     // =========================================
     // По умолчанию плывут только облака
     createClouds();
+    // Приветственное облачко на 3 секунды при заходе на сайт
+    setTimeout(() => {
+        triggerBubble(null, 'Приветики! Это Мой Сайт :*', '👋', 3000);
+    }, 400);
 </script>
 </body>
 </html>
