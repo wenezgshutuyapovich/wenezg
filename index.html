@@ -542,10 +542,11 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                     <span class="spec-name">GPU:</span>
                     <span class="spec-val">NVIDIA GTX 1050 2 ГБ <span class="spec-badge">Extreme OC</span></span>
                 </li>
-                <li>
+                <li data-spec="ram">
                     <span class="spec-name">RAM:</span>
                     <span class="spec-val">8 ГБ DDR4 (Single Channel, 2133 МГц)</span>
                 </li>
+
                 <li data-spec="psu">
                     <span class="spec-name">PSU:</span>
                     <span class="spec-val">PF DEEPCOOL 550W</span>
@@ -1006,6 +1007,28 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                     <li><strong>Видеопамять:</strong> 2 ГБ GDDR5, шина 128 бит, частота 7000 МГц, пропускная способность 112 ГБ/с.</li>
                     <li><strong>Энергопотребление (TDP):</strong> 75 Вт (большинство версий обходятся без доп. питания).</li>
                     <li><strong>Технологии:</strong> DirectX 12 (12_1), аппаратное декодирование VP9 и H.265 (HEVC). RTX и DLSS нет.</li>
+                </ul>
+            `
+        },
+               ram: {
+            title: 'Patriot Signature Line DDR4 8 ГБ (PSD48G240082)',
+            img: 'ram.webp',
+            html: `
+                <p>Бюджетный модуль оперативной памяти стандарта Plug and Play. Ориентирован на офисные, мультимедийные и недорогие домашние сборки, где на первый план выходит совместимость со старыми и базовыми материнскими платами, а не разгон.</p>
+                <h4>Основные характеристики</h4>
+                <ul>
+                    <li><strong>Производитель и серия:</strong> Patriot Memory / Signature Line (PSD48G240082).</li>
+                    <li><strong>Тип и форм-фактор:</strong> DDR4 UDIMM (288 контактов, для настольных ПК).</li>
+                    <li><strong>Объём:</strong> 8 ГБ (1 модуль).</li>
+                    <li><strong>Тактовая частота:</strong> 2400 МГц (PC4-19200).</li>
+                    <li><strong>Тайминги и напряжение:</strong> 17-17-17-39 (CL17), 1,2 В.</li>
+                    <li><strong>Ранговость:</strong> Двухранговая (Dual Rank, организация 2Rx8).</li>
+                    <li><strong>Профили и охлаждение:</strong> Стандартные JEDEC (без XMP), Non-ECC, высота ~31–32 мм без радиаторов.</li>
+                </ul>
+                <h4>Работа с Intel Core i3-6100 в одноканальном режиме</h4>
+                <ul>
+                    <li><strong>Автоматическое снижение частоты:</strong> контроллер памяти i3-6100 ограничен 2133 МГц, поэтому на платах H110/B150/H170 модуль работает на 2133 МГц (обычно с таймингами CL15).</li>
+                    <li><strong>Одноканальный режим:</strong> задействует 64-битную шину (~17 ГБ/с), но двухранговая структура (Dual Rank) частично сглаживает просадки за счёт чередования банков памяти.</li>
                 </ul>
             `
         },
