@@ -315,62 +315,86 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
 .spec-content-fade { animation: fadeInUp 0.4s ease forwards; }
 
-  .spec-drawer-card {
-    max-height: 78vh;
-    overflow-y: auto;
-    background: var(--card-bg);
-    border: 1px solid var(--accent);
-    border-radius: 16px;
-    padding: 20px 22px;
+.spec-drawer-card {
+    max-height: 78vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--accent);
+    border-radius: 16px; padding: 20px 22px;
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 128, 128, 0.15);
-    font-size: 0.88rem;
-    line-height: 1.6;
-    cursor: pointer;
+    font-size: 0.88rem; line-height: 1.6; cursor: pointer;
     transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease;
 }
-.spec-drawer-card::-webkit-scrollbar { width: 5px; }
-.spec-drawer-card::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.spec-drawer-card::-webkit-scrollbar, .spec-drawer-info::-webkit-scrollbar { width: 5px; }
+.spec-drawer-card::-webkit-scrollbar-thumb, .spec-drawer-info::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.spec-nav-btn { display: none; }
+
+/* Тонирование предметов в боковом окне под цвет интерфейса (не трогает ауру ПК .png-slot) */
+.spec-drawer-img img {
+    filter: grayscale(100%) contrast(1.12) sepia(55%) hue-rotate(312deg) saturate(290%) drop-shadow(0 0 12px rgba(255, 128, 128, 0.55));
+}
 
 @media (min-width: 769px) {
     .spec-drawer.fullscreen {
-        inset: 0; top: 0; right: 0; width: 100%; height: 100%; transform: none;
-        background: rgba(11, 11, 20, 0.85);
-        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 1050;
+        inset: 0; top: 0; right: 0; width: 100vw; height: 100vh; transform: none;
+        background: rgba(11, 11, 20, 0.88);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 40px 88px; z-index: 1050;
     }
+    /* Жёстко фиксированный размер окна по монитору — не прыгает при переключении */
     .spec-drawer.fullscreen .spec-drawer-card {
-        width: 100%; max-width: 780px; max-height: 88vh; padding: 32px 36px; border-radius: 22px;
-        font-size: 0.96rem; line-height: 1.65; cursor: default;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 128, 128, 0.18);
+        width: min(1360px, calc(100vw - 176px));
+        height: min(760px, calc(100vh - 80px));
+        max-height: none; overflow: hidden;
+        display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px;
+        padding: 36px 40px; border-radius: 26px; cursor: default;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 36px rgba(255, 128, 128, 0.18);
         animation: modalPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
-    .spec-drawer.fullscreen .spec-drawer-title { font-size: 1.45rem; }
-    .spec-drawer.fullscreen .spec-drawer-close {
-        display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
-        border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
-        color: var(--text); transition: background 0.2s, border-color 0.2s, transform 0.25s;
-    }
-    .spec-drawer.fullscreen .spec-drawer-close:hover {
-        background: rgba(255, 128, 128, 0.2); border-color: var(--accent); transform: rotate(90deg);
-    }
+    /* Левая колонка: максимально крупная картинка */
     .spec-drawer.fullscreen .spec-drawer-img {
-        height: 220px; padding: 16px; border-radius: 16px;
-        background: radial-gradient(circle at 50% 50%, rgba(0, 191, 255, 0.08), rgba(255, 255, 255, 0.02) 70%);
+        width: 100%; height: 100%; margin: 0; padding: 28px; border-radius: 20px;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.15), rgba(255, 255, 255, 0.02) 72%);
+        border: 1px dashed rgba(255, 128, 128, 0.28);
     }
     .spec-drawer.fullscreen .spec-drawer-img img {
-        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px var(--deep-sky-blue));
+        width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain;
+        filter: grayscale(100%) contrast(1.12) sepia(55%) hue-rotate(312deg) saturate(290%) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 128, 128, 0.55));
     }
-}
+    /* Правая колонка: текст со своей прокруткой */
+    .spec-drawer.fullscreen .spec-drawer-info {
+        height: 100%; overflow-y: auto; padding-right: 12px;
+        font-size: 1rem; line-height: 1.7;
+    }
+    .spec-drawer.fullscreen .spec-drawer-title { font-size: 1.65rem; }
 
-.spec-drawer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.spec-nav-btn { display: none; }
-@media (min-width: 769px) {
-    .spec-drawer.fullscreen .spec-nav-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s; }
-    .spec-drawer.fullscreen .spec-nav-btn:hover:not(:disabled) { background: rgba(255, 128, 128, 0.2); border-color: var(--accent); transform: scale(1.08); }
-    .spec-drawer.fullscreen .spec-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+    /* Вынесенные за рамку кнопки управления с единой анимацией (без вращения) */
+    .spec-drawer.fullscreen .spec-nav-btn,
+    .spec-drawer.fullscreen .spec-drawer-close {
+        position: fixed; z-index: 1060;
+        display: flex; align-items: center; justify-content: center;
+        width: 52px; height: 52px; border-radius: 50%;
+        background: var(--card-bg); border: 1px solid rgba(255, 128, 128, 0.45);
+        color: var(--text); font-size: 1.8rem; line-height: 1; cursor: pointer;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        transition: background 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s, color 0.2s;
+    }
+    .spec-drawer.fullscreen .spec-prev-side { left: 22px; top: 50%; transform: translateY(-50%); }
+    .spec-drawer.fullscreen .spec-next-side { right: 22px; top: 50%; transform: translateY(-50%); }
+    .spec-drawer.fullscreen .spec-drawer-close { top: 22px; right: 22px; font-size: 1.6rem; }
+
+    .spec-drawer.fullscreen .spec-prev-side:hover:not(:disabled),
+    .spec-drawer.fullscreen .spec-next-side:hover:not(:disabled) {
+        background: rgba(255, 128, 128, 0.22); border-color: var(--accent); color: var(--accent);
+        transform: translateY(-50%) scale(1.1);
+    }
+    .spec-drawer.fullscreen .spec-drawer-close:hover {
+        background: rgba(255, 128, 128, 0.22); border-color: var(--accent); color: var(--accent);
+        transform: scale(1.1);
+    }
+    .spec-drawer.fullscreen .spec-nav-btn:disabled { opacity: 0.22; cursor: not-allowed; }
 }
 
 @keyframes modalPopIn {
+
 
     from { opacity: 0; transform: scale(0.92) translateY(16px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
@@ -706,18 +730,18 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
 </div></section>
 
 <div class="spec-drawer" id="specDrawer">
-      <div class="spec-drawer-card">
-    <div class="spec-drawer-header">
-        <span class="spec-drawer-title" id="specDrawerTitle">Характеристики</span>
-        <div class="spec-drawer-actions">
-            <button class="spec-nav-btn" id="specPrevBtn" title="Предыдущий девайс (←)">‹</button>
-            <button class="spec-nav-btn" id="specNextBtn" title="Следующий девайс (→)">›</button>
-            <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
+    <button class="spec-nav-btn spec-prev-side" id="specPrevBtn" title="Предыдущий девайс (←)">‹</button>
+    <button class="spec-nav-btn spec-next-side" id="specNextBtn" title="Следующий девайс (→)">›</button>
+    <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
+    <div class="spec-drawer-card">
+        <div class="spec-drawer-img" id="specDrawerImg"></div>
+               <div class="spec-drawer-info">
+            <div class="spec-drawer-header">
+                <span class="spec-drawer-title" id="specDrawerTitle">Характеристики</span>
+            </div>
+            <div class="spec-drawer-body" id="specDrawerBody"></div>
         </div>
     </div>
-    <div class="spec-drawer-img" id="specDrawerImg"></div>
-    <div class="spec-drawer-body" id="specDrawerBody"></div>
-    </div>     
 </div>
 
 <footer><div class="wrap">© November 2026, wenezg. Никакие права не защищены лол :D</div></footer>
@@ -1295,9 +1319,8 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         });
         specDrawer.addEventListener('mouseenter', () => clearTimeout(hideSpecTimeout));
         specDrawer.addEventListener('mouseleave', scheduleHideSpecDrawer);
-        if (specDrawerCard) {
-            specDrawerCard.addEventListener('click', (e) => {
-                if (e.target.closest('.spec-drawer-actions')) return;
+               if (specDrawerCard) {
+            specDrawerCard.addEventListener('click', () => {
                 if (isDesktop() && !specDrawer.classList.contains('fullscreen')) {
                     specDrawer.classList.add('fullscreen');
                     document.body.style.overflow = 'hidden';
