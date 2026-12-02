@@ -277,10 +277,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
    ========================================= */
 .spec-drawer {
     position: fixed; top: 50%; right: 24px;
-    width: min(440px, calc(100vw - 48px)); max-height: 78vh;
-    overflow-y: auto; background: var(--card-bg); border: 1px solid var(--accent);
-    border-radius: 16px; padding: 20px 22px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 128, 128, 0.15);
+    width: min(440px, calc(100vw - 48px)); 
     z-index: 950; opacity: 0; visibility: hidden; pointer-events: none;
     transform: translateY(-50%) translateX(28px) scale(0.97);
     transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s;
@@ -317,6 +314,67 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 .spec-drawer::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
 
 .spec-content-fade { animation: fadeInUp 0.4s ease forwards; }
+
+  .spec-drawer-card {
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 128, 128, 0.15);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease;
+}
+.spec-drawer-card::-webkit-scrollbar { width: 5px; }
+.spec-drawer-card::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+@media (min-width: 769px) {
+    .spec-drawer.fullscreen {
+        inset: 0; top: 0; right: 0; width: 100%; height: 100%; transform: none;
+        background: rgba(11, 11, 20, 0.85);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 1050;
+    }
+    .spec-drawer.fullscreen .spec-drawer-card {
+        width: 100%; max-width: 780px; max-height: 88vh; padding: 32px 36px; border-radius: 22px;
+        font-size: 0.96rem; line-height: 1.65; cursor: default;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 128, 128, 0.18);
+        animation: modalPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .spec-drawer.fullscreen .spec-drawer-title { font-size: 1.45rem; }
+    .spec-drawer.fullscreen .spec-drawer-close {
+        display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+        color: var(--text); transition: background 0.2s, border-color 0.2s, transform 0.25s;
+    }
+    .spec-drawer.fullscreen .spec-drawer-close:hover {
+        background: rgba(255, 128, 128, 0.2); border-color: var(--accent); transform: rotate(90deg);
+    }
+    .spec-drawer.fullscreen .spec-drawer-img {
+        height: 220px; padding: 16px; border-radius: 16px;
+        background: radial-gradient(circle at 50% 50%, rgba(0, 191, 255, 0.08), rgba(255, 255, 255, 0.02) 70%);
+    }
+    .spec-drawer.fullscreen .spec-drawer-img img {
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px var(--deep-sky-blue));
+    }
+}
+
+.spec-drawer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.spec-nav-btn { display: none; }
+@media (min-width: 769px) {
+    .spec-drawer.fullscreen .spec-nav-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s; }
+    .spec-drawer.fullscreen .spec-nav-btn:hover:not(:disabled) { background: rgba(255, 128, 128, 0.2); border-color: var(--accent); transform: scale(1.08); }
+    .spec-drawer.fullscreen .spec-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+}
+
+@keyframes modalPopIn {
+
+    from { opacity: 0; transform: scale(0.92) translateY(16px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
 
 /* =========================================
    ЭФФЕКТЫ ПОГОДЫ (ЧАСТИЦЫ И ОБЛАКА)
@@ -368,7 +426,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     .spec-drawer { top: auto; bottom: 14px; right: 14px; left: 14px; width: auto; max-height: 62vh; transform: translateY(24px) scale(0.98); }
     .spec-drawer.visible { transform: translateY(0) scale(1); }
     .spec-drawer-close { display: block; }
-
+    .spec-drawer-card { max-height: 62vh; cursor: default; }
     .avatar-tooltip, .weather-bubble { display: none !important; }
 
     .nv { height: auto; padding: 15px 0; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -648,12 +706,18 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
 </div></section>
 
 <div class="spec-drawer" id="specDrawer">
+      <div class="spec-drawer-card">
     <div class="spec-drawer-header">
         <span class="spec-drawer-title" id="specDrawerTitle">Характеристики</span>
-        <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
+        <div class="spec-drawer-actions">
+            <button class="spec-nav-btn" id="specPrevBtn" title="Предыдущий девайс (←)">‹</button>
+            <button class="spec-nav-btn" id="specNextBtn" title="Следующий девайс (→)">›</button>
+            <button class="spec-drawer-close" id="specDrawerClose" title="Закрыть">×</button>
+        </div>
     </div>
     <div class="spec-drawer-img" id="specDrawerImg"></div>
     <div class="spec-drawer-body" id="specDrawerBody"></div>
+    </div>     
 </div>
 
 <footer><div class="wrap">© November 2026, wenezg. Никакие права не защищены лол :D</div></footer>
@@ -1158,8 +1222,19 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     const specDrawerImg = document.getElementById('specDrawerImg');
     const specDrawerBody = document.getElementById('specDrawerBody');
     const specDrawerClose = document.getElementById('specDrawerClose');
+    const specPrevBtn = document.getElementById('specPrevBtn');
+    const specNextBtn = document.getElementById('specNextBtn');
+    let currentSpecItem = null;
     let hideSpecTimeout;
-
+    const specDrawerCard = specDrawer ? specDrawer.querySelector('.spec-drawer-card') : null;
+    function isDesktop() { return window.innerWidth > 768; }
+    function closeSpecDrawer() {
+        if (!specDrawer) return;
+        clearTimeout(hideSpecTimeout);
+        specDrawer.classList.remove('visible', 'fullscreen');
+        specItems.forEach(el => el.classList.remove('is-active'));
+        document.body.style.overflow = '';
+    }
     function openSpecDrawer(item) {
         const key = item.getAttribute('data-spec');
         const data = specsData[key];
@@ -1168,6 +1243,11 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         clearTimeout(hideSpecTimeout);
         specItems.forEach(el => el.classList.remove('is-active'));
         item.classList.add('is-active');
+        currentSpecItem = item;
+        const groupItems = Array.from(item.closest('.specs-list').querySelectorAll('li[data-spec]'));
+        const idx = groupItems.indexOf(item);
+        if (specPrevBtn) specPrevBtn.disabled = idx <= 0;
+        if (specNextBtn) specNextBtn.disabled = idx >= groupItems.length - 1;
 
         specDrawerTitle.textContent = data.title;
         
@@ -1185,30 +1265,68 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         specDrawerBody.classList.add('spec-content-fade');
 
         specDrawer.classList.add('visible');
+              
+            if (arguments[1] === true && isDesktop()) {
+            specDrawer.classList.add('fullscreen');
+            document.body.style.overflow = 'hidden';
+        }
+
     }
 
     function scheduleHideSpecDrawer() {
+            if (specDrawer && specDrawer.classList.contains('fullscreen')) return;
         clearTimeout(hideSpecTimeout);
-        hideSpecTimeout = setTimeout(() => {
-            if (specDrawer) specDrawer.classList.remove('visible');
-            specItems.forEach(el => el.classList.remove('is-active'));
+               hideSpecTimeout = setTimeout(() => {
+            if (specDrawer && !specDrawer.classList.contains('fullscreen')) {
+                specDrawer.classList.remove('visible');
+                specItems.forEach(el => el.classList.remove('is-active'));
+            }
         }, 220);
     }
 
     if (specDrawer && specItems.length) {
         specItems.forEach(item => {
-            item.addEventListener('mouseenter', () => openSpecDrawer(item));
-            item.addEventListener('mouseleave', scheduleHideSpecDrawer);
-            item.addEventListener('click', () => openSpecDrawer(item));
-        });
+            item.addEventListener('mouseenter', () => {
+                if (!specDrawer.classList.contains('fullscreen')) openSpecDrawer(item);
+            });
 
+            item.addEventListener('mouseleave', scheduleHideSpecDrawer);
+            item.addEventListener('click', () => openSpecDrawer(item, isDesktop()));
+        });
         specDrawer.addEventListener('mouseenter', () => clearTimeout(hideSpecTimeout));
         specDrawer.addEventListener('mouseleave', scheduleHideSpecDrawer);
+        if (specDrawerCard) {
+            specDrawerCard.addEventListener('click', (e) => {
+                if (e.target.closest('.spec-drawer-actions')) return;
+                if (isDesktop() && !specDrawer.classList.contains('fullscreen')) {
+                    specDrawer.classList.add('fullscreen');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        }
+        specDrawer.addEventListener('click', (e) => {
+            if (e.target === specDrawer && specDrawer.classList.contains('fullscreen')) closeSpecDrawer();
+        });
+              function navigateSpec(step) {
+            if (!currentSpecItem) return;
+            const groupItems = Array.from(currentSpecItem.closest('.specs-list').querySelectorAll('li[data-spec]'));
+            const nextIdx = groupItems.indexOf(currentSpecItem) + step;
+            if (nextIdx >= 0 && nextIdx < groupItems.length) openSpecDrawer(groupItems[nextIdx], true);
+        }
+        if (specPrevBtn) specPrevBtn.addEventListener('click', () => navigateSpec(-1));
+        if (specNextBtn) specNextBtn.addEventListener('click', () => navigateSpec(1));
+        document.addEventListener('keydown', (e) => {
+            if (!specDrawer.classList.contains('visible')) return;
+            if (e.key === 'Escape') closeSpecDrawer();
+            if (specDrawer.classList.contains('fullscreen')) {
+                if (e.key === 'ArrowLeft') navigateSpec(-1);
+                if (e.key === 'ArrowRight') navigateSpec(1);
+            }
+        });
 
         if (specDrawerClose) {
             specDrawerClose.addEventListener('click', () => {
-                specDrawer.classList.remove('visible');
-                specItems.forEach(el => el.classList.remove('is-active'));
+            closeSpecDrawer();
             });
         }
     }
