@@ -1020,7 +1020,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         startAudio();
     });
 
-    soundToggle.addEventListener('click', () => {
+       soundToggle.addEventListener('click', () => {
         isMuted = !isMuted;
         if (isMuted) {
             iconOn.style.display = 'none'; iconOff.style.display = 'block'; fadeOutAndStop();
@@ -1029,6 +1029,77 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
             iconOn.style.display = 'block'; iconOff.style.display = 'none';
             if (audio.paused) startAudio(); else fadeIn();
             triggerBubble('music-on');
+        }
+    });
+
+    // =========================================
+    // 2.1. ЗВУКИ ИНТЕРФЕЙСА (WEB AUDIO API)
+    // =========================================
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let uiAudioCtx = null;
+
+    function playClickSound(type = 'tap') {
+        if (isMuted || !AudioCtx) return;
+        try {
+            if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+            if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+
+            const now = uiAudioCtx.currentTime;
+            const osc = uiAudioCtx.createOscillator();
+            const gain = uiAudioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(uiAudioCtx.destination);
+
+            if (type === 'toggle') {
+                // Мягкий двойной «пузырёк» для кнопок в шапке
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'social') {
+                // Приятный высокий «блип» для кнопок соцсетей
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(640, now);
+                osc.frequency.exponentialRampToValueAtTime(920, now + 0.07);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === 'close') {
+                // Короткий нисходящий звук закрытия окна
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(460, now);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.07);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else {
+                // Лёгкий тактильный щелчок для строк железа и картинок
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.045);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+                osc.start(now);
+                osc.stop(now + 0.055);
+            }
+        } catch (e) {}
+    }
+
+    // Автоматическая привязка звуков ко всем интерактивным элементам
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.toggle-btn')) {
+            playClickSound('toggle');
+        } else if (e.target.closest('.btn-social')) {
+            playClickSound('social');
+        } else if (e.target.closest('.spec-drawer-close')) {
+            playClickSound('close');
+        } else if (e.target.closest('.specs-list li[data-spec], .png-slot:not(.is-empty), .avatar-container, .spec-nav-btn, .logo')) {
+            playClickSound('tap');
         }
     });
 
