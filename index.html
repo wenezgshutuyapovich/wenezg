@@ -521,16 +521,20 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
             <a href="#about">About</a>
             <a href="#devices">My devices</a>
             <a href="#contact">Contact</a>
-            <div class="toggles">
-                <!-- 1: Смена погоды -->
-                <button class="toggle-btn" id="weatherToggle" title="Сменить погоду" aria-label="Сменить погоду">
+                      <div class="toggles">
+                <!-- 1: Включить облачка -->
+                <button class="toggle-btn" id="weatherClouds" title="Включить облачка" aria-label="Включить облачка">
                     <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                 </button>
-                <!-- 2: Очистка -->
-                <button class="toggle-btn" id="weatherClear" title="Оставить только облака" aria-label="Оставить только облака">
+                <!-- 2: Переключение осадков/частиц (снежинка) -->
+                <button class="toggle-btn" id="weatherToggle" title="Сменить погоду" aria-label="Сменить погоду">
+                    <svg viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"/></svg>
+                </button>
+                <!-- 3: Полностью отключить частицы -->
+                <button class="toggle-btn" id="weatherOff" title="Выключить частицы" aria-label="Выключить частицы">
                     <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM3.51 3.51l16.98 16.98-1.41 1.41L2.1 4.92 3.51 3.51z"/></svg>
                 </button>
-                <!-- 3: Музыка -->
+                <!-- 4: Музыка -->
                 <button class="toggle-btn" id="soundToggle" title="Вкл/Выкл звук" aria-label="Включить или выключить звук">
                     <svg id="icon-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                     <svg id="icon-sound-off" viewBox="0 0 24 24" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
@@ -612,13 +616,13 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     <h2><span class="pfx">#</span> My devices</h2>
     
     <div class="devices-showcase" style="margin-bottom: 28px;">
-        <!-- КАРТОЧКА 1: MAIN PC -->
+              <!-- КАРТОЧКА 1: MAIN PC -->
         <div class="card device-card">
             <div class="device-header">
                 <span class="device-icon">🖥️</span>
                 <div>
                     <h3 class="device-title">Main PC</h3>
-                    <div class="device-sub">Arch Linux / Windows 10</div>
+                    <div class="device-sub">Linux / Windows 10</div>
                 </div>
             </div>
             <ul class="specs-list">
@@ -661,13 +665,59 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         </div>
     </div>
 
-    <!-- КАРТОЧКА 2: HOME SERVER -->
+       <!-- КАРТОЧКА 2: LAPTOP -->
+    <div class="devices-showcase" style="margin-bottom: 28px;">
+        <div class="card device-card">
+            <div class="device-header">
+                <span class="device-icon">💻</span>
+                <div>
+                    <h3 class="device-title">Laptop</h3>
+                    <div class="device-sub">Linux</div>
+                </div>
+            </div>
+            <ul class="specs-list">
+                <li data-spec="lap-model">
+                    <span class="spec-name">Model:</span>
+                    <span class="spec-val">Acer Aspire V5-571G (MS2361)</span>
+                </li>
+                <li data-spec="lap-cpu">
+                    <span class="spec-name">CPU:</span>
+                    <span class="spec-val">Intel Core i3-2367M (1.4 GHz)</span>
+                </li>
+                <li data-spec="lap-gpu">
+                    <span class="spec-name">GPU:</span>
+                    <span class="spec-val">NVIDIA GT 620M 1 ГБ + Intel HD 3000</span>
+                </li>
+                <li data-spec="lap-ram">
+                    <span class="spec-name">RAM:</span>
+                    <span class="spec-val">4 ГБ DDR3-1333 (SO-DIMM)</span>
+                </li>
+                <li data-spec="lap-display">
+                    <span class="spec-name">Display:</span>
+                    <span class="spec-val">15.6" Acer CineCrystal (1366×768)</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="device-visuals">
+            <div class="png-slot">
+                <img src="laptop1.webp" alt="Acer Aspire V5-571G. Вид спереди" decoding="async" onerror="this.style.display='none'">
+                <span class="png-caption">Вид спереди</span>
+            </div>
+            <div class="png-slot">
+                <img src="laptop2.webp" alt="Acer Aspire V5-571G. Вид снизу" decoding="async" onerror="this.style.display='none'">
+                <span class="png-caption">Вид снизу</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАРТОЧКА 3: HOME STATION -->
     <div class="devices-showcase" style="margin-bottom: 28px;">
         <div class="card device-card">
             <div class="device-header">
                 <span class="device-icon">🗄️</span>
                 <div>
-                    <h3 class="device-title">Home Server</h3>
+                    <h3 class="device-title">Home Station</h3>
                     <div class="device-sub">Linux</div>
                 </div>
             </div>
@@ -711,8 +761,8 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         </div>
     </div>
 
-    <!-- КАРТОЧКА 3: PERIPHERALS -->
-    <div class="devices-showcase">
+    <!-- КАРТОЧКА 4: PERIPHERALS -->
+    <div class="devices-showcase" style="margin-bottom: 28px;">
         <div class="card device-card">
             <div class="device-header">
                 <span class="device-icon">🖱️</span>
@@ -726,7 +776,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                     <span class="spec-name">Monitor:</span>
                     <span class="spec-val">Tiansu 27" (2560×1440, IPS, HDR, 180 Hz)</span>
                 </li>
-                                <li data-spec="mouse">
+                <li data-spec="mouse">
                     <span class="spec-name">Mouse:</span>
                     <span class="spec-val">A4Tech Bloody ES5</span>
                 </li>
@@ -734,14 +784,46 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                     <span class="spec-name">Headphones:</span>
                     <span class="spec-val">Logitech G435</span>
                 </li>
-<!-- Сюда можно будет добавить мышь и клавиатуру -->
             </ul>
         </div>
                 
-        <!-- Пустая визуальная часть для периферии (на будущее) -->
         <div class="device-visuals" style="opacity: 0.3;">
             <div class="png-slot" style="cursor: default;">
                 <span style="font-size: 2rem; color: var(--text-muted);">🖼️</span>
+                <span class="png-caption">Image coming soon</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАРТОЧКА 5: DAILY DEVICES -->
+    <div class="devices-showcase">
+        <div class="card device-card">
+            <div class="device-header">
+                <span class="device-icon">📱</span>
+                <div>
+                    <h3 class="device-title">Daily Devices</h3>
+                    <div class="device-sub">Смартфон и наручные часы</div>
+                </div>
+            </div>
+            <ul class="specs-list">
+                <li data-spec="daily-phone">
+                    <span class="spec-name">Phone:</span>
+                    <span class="spec-val">Tecno Spark 40 Pro (8/256 ГБ)</span>
+                </li>
+                <li data-spec="daily-watch1">
+                    <span class="spec-name">Smartwatch:</span>
+                    <span class="spec-val">CMF Watch Pro 2 <span class="spec-badge">FMC</span></span>
+                </li>
+                <li data-spec="daily-watch2">
+                    <span class="spec-name">Watch:</span>
+                    <span class="spec-val">SKMEI 0931 S-Shock</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="device-visuals" style="opacity: 0.3;">
+            <div class="png-slot" style="cursor: default;">
+                <span style="font-size: 2rem; color: var(--text-muted);">⌚</span>
                 <span class="png-caption">Image coming soon</span>
             </div>
         </div>
@@ -972,8 +1054,9 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     // =========================================
     // 4. ПОГОДА И ОБЛАЧКО
     // =========================================
+    const weatherClouds = document.getElementById('weatherClouds');
     const weatherToggle = document.getElementById('weatherToggle');
-    const weatherClear = document.getElementById('weatherClear');
+    const weatherOff = document.getElementById('weatherOff');
     const weatherContainer = document.getElementById('weatherContainer');
     const weatherBubble = document.getElementById('weatherBubble');
     const bubbleContent = document.getElementById('bubbleContent');
@@ -988,6 +1071,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         'hail': { icon: '🌨️', text: 'Берегись, Град!', color: '#b0bec5' },
         'sakura': { icon: '🌸', text: 'Сакура! Прям как в аниме UwU', color: '#ffb3d9' },
         'clear': { icon: '☁️', text: 'Облачка плывут...', color: '#9a9cb0' },
+        'off': { icon: '✨', text: 'Чистое небо, никаких частиц!', color: '#9a9cb0' },
         'music-off': { icon: '🎵', text: 'А Куда Музыка Делась?...', color: '#9a9cb0' },
         'music-on': { icon: '🎶', text: 'А Вот И Музычка! :D', color: '#ff8080' },
         'theme-light': { icon: '💡', text: 'Светло-то как!', color: '#ffd700' },
@@ -1097,20 +1181,26 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         }
         triggerBubble(type);
     }
+       // 1. weatherClouds - включает только облака
+    weatherClouds.addEventListener('click', () => {
+        currentWeatherIndex = -1;
+        clearWeatherParticles();
+        createClouds();
+        triggerBubble('clear');
+    });
 
-    // ВАЖНО: Кнопки теперь работают правильно
-    // 1. weatherToggle - меняет погоду по кругу
+    // 2. weatherToggle - меняет осадки/частицы по кругу
     weatherToggle.addEventListener('click', () => {
         currentWeatherIndex = (currentWeatherIndex + 1) % weatherTypes.length;
         generateWeather(weatherTypes[currentWeatherIndex]);
     });
 
-    // 2. weatherClear - очищает всё и оставляет облака
-    weatherClear.addEventListener('click', () => {
+    // 3. weatherOff - полностью отключает все частицы и облака
+    weatherOff.addEventListener('click', () => {
         currentWeatherIndex = -1;
         clearWeatherParticles();
-        createClouds();
-        triggerBubble('clear');
+        document.querySelectorAll('.cloud-particle').forEach(c => c.remove());
+        triggerBubble('off');
     });
 
     // =========================================
@@ -1359,7 +1449,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                 </ul>
             `
         },
-        'srv-case': {
+              'srv-case': {
             title: 'OEM ATX Case LP-38(Big) — Custom Mount',
             img: 'srv-case.webp',
             html: `
@@ -1372,9 +1462,110 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
                     <li><strong>Особенности сборки:</strong> лишние провода удобно прячутся в свободный верхний отсек 5.25".</li>
                 </ul>
             `
+        },
+        'lap-model': {
+            title: 'Acer Aspire V5-571G-32364G32Makk (шасси MS2361)',
+            img: 'lap-model.webp',
+            html: `
+                <p>Проверенная временем рабочая машина 2012 года из эпохи ранних тонких 15,6-дюймовых ноутбуков с дискретной графикой. Построена на платформе Intel Chief River с чипсетом Intel HM77 Express в матовом чёрном корпусе весом ~2,23–2,3 кг.</p>
+                <h4>Корпус и интерфейсы</h4>
+                <ul>
+                    <li><strong>Эргономика:</strong> полноразмерная островная клавиатура с цифровым блоком (Numpad), удобная для работы с кодом и текстом.</li>
+                    <li><strong>Порты:</strong> 1× USB 3.0, 2× USB 2.0, полноценный HDMI, комбинированный разъём под переходник LAN (RJ-45) + VGA и 9-мм привод DVD-RW.</li>
+                    <li><strong>Назначение:</strong> отлично подходит для лёгких дистрибутивов Linux, консольных утилит и экспериментов с системой.</li>
+                </ul>
+            `
+        },
+        'lap-cpu': {
+            title: 'Intel Core i3-2367M (1.4 GHz)',
+            img: 'lap-cpu.webp',
+            html: `
+                <p>Энергоэффективный двухъядерный мобильный процессор поколения Sandy Bridge с минимальным теплопакетом — работает холодно и не заставляет систему охлаждения шуметь.</p>
+                <h4>Основные характеристики</h4>
+                <ul>
+                    <li><strong>Архитектура:</strong> Sandy Bridge, 2 ядра / 4 потока (Hyper-Threading).</li>
+                    <li><strong>Частота и кэш:</strong> фиксированная тактовая частота 1,4 ГГц, кэш L3 — 3 МБ.</li>
+                    <li><strong>Теплопакет (TDP):</strong> всего 17 Вт.</li>
+                </ul>
+            `
+        },
+        'lap-gpu': {
+            title: 'NVIDIA GeForce GT 620M (1 ГБ) + Intel HD 3000',
+            img: 'lap-gpu.webp',
+            html: `
+                <p>Гибридная видеосистема с технологией NVIDIA Optimus: в простое и офисных задачах работает встроенное ядро для экономии заряда, а под 3D-нагрузкой подключается дискретный чип.</p>
+                <h4>Характеристики графики</h4>
+                <ul>
+                    <li><strong>Дискретная видеокарта:</strong> NVIDIA GeForce GT 620M, чип GF117 (архитектура Fermi), 1 ГБ собственной видеопамяти.</li>
+                    <li><strong>Встроенная графика:</strong> Intel HD Graphics 3000 (интегрирована в процессор).</li>
+                </ul>
+            `
+        },
+        'lap-ram': {
+            title: '4 ГБ DDR3-1333 МГц (SO-DIMM)',
+            img: 'lap-ram.webp',
+            html: `
+                <p>Базовый объём оперативной памяти стандарта DDR3 с удобным доступом для апгрейда через нижнюю сервисную крышку.</p>
+                <h4>Конфигурация и апгрейд</h4>
+                <ul>
+                    <li><strong>Установлено:</strong> 4 ГБ DDR3-1333 МГц в формате SO-DIMM.</li>
+                    <li><strong>Расширение:</strong> на плате есть второй свободный слот SO-DIMM и стандартный 2,5-дюймовый отсек SATA под накопитель.</li>
+                </ul>
+            `
+        },
+        'lap-display': {
+            title: '15.6" Acer CineCrystal (1366×768, WXGA)',
+            img: 'lap-display.webp',
+            html: `
+                <p>Классическая 15,6-дюймовая широкоформатная матрица со светодиодной подсветкой.</p>
+                <h4>Основные характеристики</h4>
+                <ul>
+                    <li><strong>Разрешение и формат:</strong> 1366×768 пикселей (WXGA), соотношение сторон 16:9.</li>
+                    <li><strong>Покрытие:</strong> глянцевое (Acer CineCrystal) с LED-подсветкой.</li>
+                </ul>
+            `
+        },
+        'daily-phone': {
+            title: 'Tecno Spark 40 Pro (8/256 ГБ)',
+            img: 'daily-phone.webp',
+            html: `
+                <p>Тонкий и лёгкий смартфон на каждый день в старшей модификации 8/256 ГБ, сочетающий яркий 1.5K AMOLED-экран и богатый набор интерфейсов без лишних компромиссов.</p>
+                <h4>Основные характеристики</h4>
+                <ul>
+                    <li><strong>Дисплей:</strong> 6,78" AMOLED, разрешение 1.5K (2720×1224, 440 ppi), частота до 144 Гц, пиковая яркость 4500 нит, стекло Gorilla Glass 7i.</li>
+                    <li><strong>Железо и память:</strong> 6-нм процессор MediaTek Helio G100 Ultimate, 8 ГБ ОЗУ (+8 ГБ виртуально), 256 ГБ UFS 2.2 + отдельный слот microSD до 1 ТБ.</li>
+                    <li><strong>Камеры:</strong> основная 50 Мп (Samsung ISOCELL JN1, f/1.6) и фронтальная 13 Мп.</li>
+                    <li><strong>Автономность и фишки:</strong> батарея 5200 мА·ч, зарядка 45 Вт (до 100% за ~55 мин), обходная зарядка, стерео с Dolby Atmos, NFC, ИК-порт, mini-jack 3,5 мм и защита IP64.</li>
+                </ul>
+            `
+        },
+        'daily-watch1': {
+            title: 'CMF Watch Pro 2 + FMC Companion',
+            img: 'daily-watch1.webp',
+            html: `
+                <p>Основной носимый гаджет с минималистичным алюминиевым корпусом 45 мм, переведённый на открытый софт <strong>FMC Companion</strong> для полного контроля без привязки к закрытому облаку Nothing X.</p>
+                <h4>Железо и кастомизация</h4>
+                <ul>
+                    <li><strong>Корпус и дисплей:</strong> матовый алюминиевый сплав (вес 48 г), защита IP68, сменный безель на поворотном замке, стандартные ремешки 22 мм. Круглый 1,32" AMOLED (466×466, 60 Гц, ~650 нит) и заводная коронка.</li>
+                    <li><strong>Софт FMC Companion:</strong> работа напрямую по BLE, послойный конструктор кастомных циферблатов в нативном разрешении 466×466 и установка мини-модулей с телефона.</li>
+                    <li><strong>Автономность и датчики:</strong> 7–11 дней работы от аккумулятора 305 мА·ч, встроенный GPS, звонки по Bluetooth 5.3, мониторинг пульса, SpO₂ и сна.</li>
+                </ul>
+            `
+        },
+        'daily-watch2': {
+            title: 'SKMEI 0931 S-Shock',
+            img: 'daily-watch2.webp',
+            html: `
+                <p>Неубиваемые аналогово-цифровые часы на каждый день в духе классических G-Shock — автономная рабочая лошадка для поездок, гаража и природы, где жалко поцарапать умные часы.</p>
+                <h4>Конструкция и функции</h4>
+                <ul>
+                    <li><strong>Защита и материалы:</strong> ударопрочный поликарбонатный корпус (45–48 мм) с защитными наплывами, стальная задняя крышка, утопленное акриловое стекло и водозащита 5 ATM (50 м).</li>
+                    <li><strong>Механизм (Dual Movement):</strong> кварцевые стрелки с люминофором + инверсный ЖК-дисплей с возможностью настроить два часовых пояса.</li>
+                    <li><strong>Оснащение:</strong> сине-зелёная электролюминесцентная подсветка, секундомер 1/100 с, будильник, ежечасный сигнал и автономность на годы от одной батарейки.</li>
+                </ul>
+            `
         }
     };
-
     const specItems = document.querySelectorAll('.specs-list li[data-spec]');
     const specDrawer = document.getElementById('specDrawer');
     const specDrawerTitle = document.getElementById('specDrawerTitle');
