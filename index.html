@@ -356,21 +356,21 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         display: flex; align-items: center; justify-content: center;
         padding: 40px 88px; z-index: 1050;
     }
-    /* Жёстко фиксированный размер окна по монитору — не прыгает при переключении */
+       /* Жёстко фиксированный размер окна по монитору — не прыгает при переключении */
     .spec-drawer.fullscreen .spec-drawer-card {
         width: min(1360px, calc(100vw - 176px));
         height: min(760px, calc(100vh - 80px));
         max-height: none; overflow: hidden;
         display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px;
         padding: 36px 40px; border-radius: 26px; cursor: default;
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 36px rgba(255, 128, 128, 0.18);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 36px var(--accent-soft);
         animation: modalPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
     /* Левая колонка: максимально крупная картинка */
     .spec-drawer.fullscreen .spec-drawer-img {
         width: 100%; height: 100%; margin: 0; padding: 28px; border-radius: 20px;
-        background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.15), rgba(255, 255, 255, 0.02) 72%);
-        border: 1px dashed rgba(255, 128, 128, 0.28);
+        background: radial-gradient(circle at 50% 50%, var(--accent-soft), rgba(255, 255, 255, 0.02) 72%);
+        border: 1px dashed var(--accent-border);
     }
      .spec-drawer.fullscreen .spec-drawer-img img {
         width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain;
@@ -389,7 +389,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
         position: fixed; z-index: 1060;
         display: flex; align-items: center; justify-content: center;
         width: 52px; height: 52px; border-radius: 50%;
-        background: var(--card-bg); border: 1px solid rgba(255, 128, 128, 0.45);
+        background: var(--card-bg); border: 1px solid var(--accent-border);
         color: var(--text); font-size: 1.8rem; line-height: 1; cursor: pointer;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
         transition: background 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s, color 0.2s;
@@ -400,13 +400,14 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 
     .spec-drawer.fullscreen .spec-prev-side:hover:not(:disabled),
     .spec-drawer.fullscreen .spec-next-side:hover:not(:disabled) {
-        background: rgba(255, 128, 128, 0.22); border-color: var(--accent); color: var(--accent);
+        background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
         transform: translateY(-50%) scale(1.1);
     }
     .spec-drawer.fullscreen .spec-drawer-close:hover {
-        background: rgba(255, 128, 128, 0.22); border-color: var(--accent); color: var(--accent);
+        background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
         transform: scale(1.1);
     }
+
     .spec-drawer.fullscreen .spec-nav-btn:disabled { opacity: 0.22; cursor: not-allowed; }
 }
 
@@ -1174,30 +1175,30 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     }
     
     const weatherTypes = ['rain', 'hail', 'snow', 'leaf', 'sakura'];
-    const bubbleMessages = {
-        'rain': { icon: '🌧️', text: 'Дождливо... Мокро.', color: '#66b3ff' },
+       const bubbleMessages = {
+        'rain': { icon: '🌧️', text: 'Дождливо... Мокро.', color: '#00bfff' },
         'leaf': { icon: '🍂', text: 'Листопа-а-ад! =3', color: '#ff9933' },
-        'snow': { icon: '❄️', text: 'Снежок... Прохладно.', color: '#e0f7fa' },
-        'hail': { icon: '🌨️', text: 'Берегись, Град!', color: '#b0bec5' },
-        'sakura': { icon: '🌸', text: 'Сакура! Прям как в аниме UwU', color: '#ffb3d9' },
-        'clear': { icon: '☁️', text: 'Облачка плывут...', color: '#9a9cb0' },
-        'off': { icon: '✨', text: 'Чистое небо, никаких частиц!', color: '#9a9cb0' },
-        'music-off': { icon: '🎵', text: 'А Куда Музыка Делась?...', color: '#9a9cb0' },
-        'music-on': { icon: '🎶', text: 'А Вот И Музычка! :D', color: '#ff8080' },
-        'theme-light': { icon: '💡', text: 'Светло-то как!', color: '#ffd700' },
-        'theme-dark': { icon: '🌙', text: 'Темнота... Глазкам Приятнее :3', color: '#7a7a9a' },
-        'hover': { icon: '👉', text: 'Хочешь Перейти? :O', color: '#ff8080' }
+        'snow': { icon: '❄️', text: 'Снежок... Прохладно.', color: '#7fdbff' },
+        'hail': { icon: '🌨️', text: 'Берегись, Град!', color: '#89c4f4' },
+        'sakura': { icon: '🌸', text: 'Сакура! Прям как в аниме UwU', color: '#ff8080' },
+        'clear': { icon: '☁️', text: 'Облачка плывут...', color: 'var(--accent)' },
+        'off': { icon: '✨', text: 'Чистое небо, никаких частиц!', color: 'var(--accent)' },
+        'music-off': { icon: '🎵', text: 'А Куда Музыка Делась?...', color: 'var(--text-muted)' },
+        'music-on': { icon: '🎶', text: 'А Вот И Музычка! :D', color: 'var(--accent)' },
+        'theme-light': { icon: '💡', text: 'Светло-то как!', color: '#f5b041' },
+        'theme-dark': { icon: '🌙', text: 'Темнота... Глазкам Приятнее :3', color: 'var(--accent)' },
+        'hover': { icon: '👉', text: 'Хочешь Перейти? :O', color: 'var(--accent)' }
     };
   
-       let currentWeatherIndex = -1; 
+    let currentWeatherIndex = -1; 
     let bubbleTimeout;
     let hoverTimeout;
     let welcomeTimeout;
 
-      function triggerBubble(type, customText = null, customIcon = null, duration = 4500) {
+    function triggerBubble(type, customText = null, customIcon = null, duration = 4500) {
         clearTimeout(welcomeTimeout);
         if (!bubbleMessages[type] && !customText) return;
-        const data = customText ? { text: customText, icon: customIcon || '✨', color: '#ff8080' } : bubbleMessages[type];
+        const data = customText ? { text: customText, icon: customIcon || '✨', color: 'var(--accent)' } : bubbleMessages[type];
 
         if (weatherBubble.classList.contains('active')) {
             bubbleContent.classList.add('fade-out');
