@@ -17,7 +17,7 @@
 <meta property="og:title" content="wenezg или же цутуя́п">
 <meta property="og:description" content="Any Pronouns">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%22120%22%20fill%3D%22%23ff8080%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22152%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EW%D0%98%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%22120%22%20fill%3D%22%2300bfff%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22152%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EW%D0%98%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
 /* =========================================
    ПЕРЕМЕННЫЕ И ТЕМЫ
@@ -29,7 +29,10 @@
     --card-bg: #14141f;
     --border: rgba(255,255,255,.09);
     --nav-bg: rgba(10,10,18,.78);
-    --accent: #ff8080;
+    --accent: #00bfff;
+    --accent-glow: #00bfff;
+    --accent-soft: rgba(0, 191, 255, 0.14);
+    --accent-border: rgba(0, 191, 255, 0.35);
     --deep-sky-blue: #00BFFF;
 }
 body.light-theme {
@@ -39,8 +42,26 @@ body.light-theme {
     --card-bg: #ffffff;
     --border: rgba(0,0,0,.09);
     --nav-bg: rgba(244,244,249,.78);
-    --accent: #e06060;
+    --accent: #0095cc;
+    --accent-glow: #00bfff;
+    --accent-soft: rgba(0, 149, 204, 0.14);
+    --accent-border: rgba(0, 149, 204, 0.35);
 }
+
+/* Тёплая коралловая палитра (для листопада и сакуры) */
+body.warm-palette {
+    --accent: #ff8080;
+    --accent-glow: #ff8080;
+    --accent-soft: rgba(255, 128, 128, 0.14);
+    --accent-border: rgba(255, 128, 128, 0.35);
+}
+body.light-theme.warm-palette {
+    --accent: #e06060;
+    --accent-glow: #ff8080;
+    --accent-soft: rgba(224, 96, 96, 0.14);
+    --accent-border: rgba(224, 96, 96, 0.35);
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -89,8 +110,8 @@ header.hero{padding:92px 0 70px;position:relative;overflow:hidden; transition: b
 
 /* Аватарка */
 .avatar-container { position: relative; display: inline-block; cursor: pointer; }
-.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);flex:none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.6s;}
-.avatar-container:hover .ava { transform: scale(1.05) rotate(3deg); }
+.ava{width:148px;height:148px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);flex:none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.8s ease, opacity 0.35s ease, filter 0.35s ease;}
+.ava.is-switching { opacity: 0.25; transform: scale(0.94); filter: blur(4px); }
 
 /* Подсказка на аватарке */
 .avatar-tooltip {
@@ -225,11 +246,11 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 .specs-list li:last-child { border-bottom: none; padding-bottom: 0; }
 .spec-name { color: var(--text-muted); flex-shrink: 0; }
 .spec-val { color: var(--text); text-align: right; font-weight: 600; }
-.spec-badge { display: inline-block; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; background: rgba(255, 128, 128, 0.14); color: var(--accent); border: 1px solid rgba(255, 128, 128, 0.35); margin-left: 6px; vertical-align: middle; }
+.spec-badge { display: inline-block; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin-left: 6px; vertical-align: middle; transition: background 0.8s ease, color 0.8s ease, border-color 0.8s ease; }
 
 /* Интерактивные строки характеристик */
 .specs-list li[data-spec] { cursor: pointer; padding: 7px 10px; margin: 0 -10px; border-radius: 8px; transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease; }
-.specs-list li[data-spec]:hover, .specs-list li[data-spec].is-active { background-color: rgba(255, 128, 128, 0.12); transform: translateX(4px); }
+.specs-list li[data-spec]:hover, .specs-list li[data-spec].is-active { background-color: var(--accent-soft); transform: translateX(4px); }
 .specs-list li[data-spec]:hover .spec-name, .specs-list li[data-spec].is-active .spec-name { color: var(--accent); }
 
 /* Ссылка на кулеры */
@@ -237,21 +258,21 @@ h1.name{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.02em}
 .cooler-link:hover { filter: brightness(1.2); }
 
 /* Дизайнерская зона для PNG */
-.device-visuals { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; padding: 24px 16px; border-radius: 18px; background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.12), transparent 70%); border: 1px dashed var(--border); }
+.device-visuals { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; padding: 24px 16px; border-radius: 18px; background: radial-gradient(circle at 50% 50%, var(--accent-soft), transparent 70%); border: 1px dashed var(--border); transition: background 0.8s ease, border-color 0.6s ease; }
 .png-slot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 210px; cursor: pointer; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .png-slot:nth-child(2) { transform: translateY(-6px); }
 .png-slot:hover { transform: translateY(-14px) scale(1.08); }
 
-/* Картинки ПК с аурой DeepSkyBlue */
+/* Картинки девайсов с динамической аурой */
 .png-slot img {
     max-width: 100%; max-height: 220px; object-fit: contain;
-    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px var(--deep-sky-blue));
-    transition: filter 0.35s ease;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px var(--accent-glow));
+    transition: filter 0.8s ease;
     animation: floatPng 3.8s ease-in-out infinite alternate;
 }
 .png-slot:nth-child(2) img { animation-delay: -1.9s; }
 .png-slot:hover img {
-    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 25px var(--deep-sky-blue));
+    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 26px var(--accent-glow));
 }
 @keyframes floatPng {
     0% { transform: translateY(0px) rotate(-1.5deg) scale(1); }
@@ -289,11 +310,12 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 /* Блок для картинки в характеристиках */
 .spec-drawer-img {
     width: 100%; height: 140px;
-    background: radial-gradient(circle at 50% 50%, rgba(255, 128, 128, 0.15), rgba(255, 255, 255, 0.02) 72%);
-    border: 1px dashed rgba(255, 128, 128, 0.28);
+    background: radial-gradient(circle at 50% 50%, var(--accent-soft), rgba(255, 255, 255, 0.02) 72%);
+    border: 1px dashed var(--accent-border);
     border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; transition: opacity 0.3s ease;
+    overflow: hidden; transition: opacity 0.3s ease, background 0.8s ease, border-color 0.8s ease;
 }
+  
 .spec-drawer-img img {
     max-width: 100%; max-height: 100%; object-fit: contain;
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
@@ -318,9 +340,9 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--text-m
 .spec-drawer-card {
     max-height: 78vh; overflow-y: auto; background: var(--card-bg); border: 1px solid var(--accent);
     border-radius: 16px; padding: 20px 22px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 128, 128, 0.15);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 22px var(--accent-soft);
     font-size: 0.88rem; line-height: 1.6; cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease, border-color 0.8s ease, box-shadow 0.8s ease;
 }
 .spec-drawer-card::-webkit-scrollbar, .spec-drawer-info::-webkit-scrollbar { width: 5px; }
 .spec-drawer-card::-webkit-scrollbar-thumb, .spec-drawer-info::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
@@ -553,8 +575,8 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     <div class="blob blob-right"></div>
     <div class="blob blob-left"></div>
     <div class="wrap">
-        <div class="avatar-container" id="avatarTrigger">
-            <img class="ava" src="avatar.jpg" alt="wenezg avatar">
+          <div class="avatar-container" id="avatarTrigger">
+            <img class="ava" id="avatarImg" src="avatar-blue.jpg" alt="wenezg avatar">
             <div class="avatar-tooltip">нажми на меня, чтобы разглядеть лучше!</div>
             <div class="weather-bubble" id="weatherBubble">
                 <span class="bubble-content" id="bubbleContent">
@@ -915,9 +937,10 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
             avatarModal.classList.add('active');
         }
 
-        if (avatarTrigger && avatarModal && modalImg && modalCaption) {
+               if (avatarTrigger && avatarModal && modalImg && modalCaption) {
             avatarTrigger.addEventListener('click', () => {
-                openModal('avatar.jpg', 'wenezg avatar', true);
+                const currentAvatarSrc = document.body.classList.contains('warm-palette') ? 'avatar.jpg' : 'avatar-blue.jpg';
+                openModal(currentAvatarSrc, 'wenezg avatar', true);
             });
 
             deviceSlots.forEach(slot => {
@@ -1019,8 +1042,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         audio.volume = 0;
         startAudio();
     });
-
-       soundToggle.addEventListener('click', () => {
+          soundToggle.addEventListener('click', () => {
         isMuted = !isMuted;
         if (isMuted) {
             iconOn.style.display = 'none'; iconOff.style.display = 'block'; fadeOutAndStop();
@@ -1125,7 +1147,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     // =========================================
     // 4. ПОГОДА И ОБЛАЧКО
     // =========================================
-    const weatherClouds = document.getElementById('weatherClouds');
+        const weatherClouds = document.getElementById('weatherClouds');
     const weatherToggle = document.getElementById('weatherToggle');
     const weatherOff = document.getElementById('weatherOff');
     const weatherContainer = document.getElementById('weatherContainer');
@@ -1133,6 +1155,23 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     const bubbleContent = document.getElementById('bubbleContent');
     const weatherIcon = document.getElementById('weatherIcon');
     const weatherText = document.getElementById('weatherText');
+    const avatarImg = document.getElementById('avatarImg');
+
+    function setPalette(isWarm) {
+        const wasWarm = document.body.classList.contains('warm-palette');
+        if (wasWarm === isWarm) return;
+
+        document.body.classList.toggle('warm-palette', isWarm);
+
+        if (avatarImg) {
+            avatarImg.classList.add('is-switching');
+            setTimeout(() => {
+                avatarImg.src = isWarm ? 'avatar.jpg' : 'avatar-blue.jpg';
+                avatarImg.onload = () => avatarImg.classList.remove('is-switching');
+                setTimeout(() => avatarImg.classList.remove('is-switching'), 150);
+            }, 220);
+        }
+    }
     
     const weatherTypes = ['rain', 'hail', 'snow', 'leaf', 'sakura'];
     const bubbleMessages = {
@@ -1207,9 +1246,11 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         setTimeout(() => { particles.forEach(p => p.remove()); }, 1500);
     }
 
-    function generateWeather(type) {
+      function generateWeather(type) {
         clearWeatherParticles();
         document.querySelectorAll('.cloud-particle').forEach(c => c.remove());
+
+        setPalette(type === 'leaf' || type === 'sakura');
 
         if (!type) return;
         
@@ -1252,9 +1293,10 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
         }
         triggerBubble(type);
     }
-       // 1. weatherClouds - включает только облака
+        // 1. weatherClouds - включает только облака
     weatherClouds.addEventListener('click', () => {
         currentWeatherIndex = -1;
+        setPalette(false);
         clearWeatherParticles();
         createClouds();
         triggerBubble('clear');
@@ -1269,6 +1311,7 @@ body.light-theme .cloud-particle { color: rgba(0, 0, 0, 0.08); }
     // 3. weatherOff - полностью отключает все частицы и облака
     weatherOff.addEventListener('click', () => {
         currentWeatherIndex = -1;
+        setPalette(false);
         clearWeatherParticles();
         document.querySelectorAll('.cloud-particle').forEach(c => c.remove());
         triggerBubble('off');
